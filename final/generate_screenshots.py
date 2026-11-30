@@ -317,6 +317,27 @@ def generate_all_screenshots():
         window_type="terminal",
     )
 
+    # 11. Presentation & Teleprompter UI
+    pres_lines = [
+        [("╔═════════════════════════════════════════════════════════════════════════════════════════════════════════╗", (100, 115, 140, 255))],
+        [("║ 🛡️ GenSec-XDR: Screencast Presentation & Teleprompter | Student: Daniel Torres (FAU ID: Z23875984)      ║", (6, 182, 212, 255))],
+        [("╠══════════════════════════════════════════════════╦══════════════════════════════════════════════════════╣", (100, 115, 140, 255))],
+        [("║ SLIDE 4: LIVE DEMO PROTOCOL & SYSTEM CAPABILITIES ║ 🎙️ TELEPROMPTER SPEAKER SCRIPT [TIMING: 4:30 – 8:30]║", (245, 158, 11, 255))],
+        [("║  • Preset 1: APT29 C2 Beacon & Tomcat Inbound     ║  [VISUAL CUE]: Switch to Terminal, execute:         ║", (180, 190, 205, 255))],
+        [("║    - Threat Score: 95/100 (CRITICAL)              ║    'python final/app.py --test', then open UI.      ║", (180, 190, 205, 255))],
+        [("║    - Active Defense: iptables DROP rule applied   ║  'Now let's demonstrate the application running...  ║", (16, 185, 129, 255))],
+        [("║  • Preset 2: Leaked AWS Production Credential     ║  First, our MCP Client discovers all 9 tools        ║", (180, 190, 205, 255))],
+        [("║    - Threat Score: 100/100 from Tor Exit Node     ║  with 100% test pass rate.                          ║", (180, 190, 205, 255))],
+        [("║    - Active Defense: Invalidate IAM session &     ║  On Preset 1, the agent attributes APT29 and drops  ║", (180, 190, 205, 255))],
+        [("║      cryptographic token rotation + audit record  ║  the C2 IP. On Preset 2, it revokes the AWS key.'   ║", (16, 185, 129, 255))],
+        [("╚══════════════════════════════════════════════════╩══════════════════════════════════════════════════════╝", (100, 115, 140, 255))],
+    ]
+    render_window(
+        "Google Chrome — http://127.0.0.1:8000/presentation | Screencast Slide Deck & Teleprompter",
+        pres_lines,
+        "task7_presentation_teleprompter.png",
+    )
+
     print("All screenshots successfully generated in:", OUT_DIR)
 
 

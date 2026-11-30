@@ -714,6 +714,11 @@ DASHBOARD_HTML = """
                 </p>
             </div>
             <div class="meta-badges">
+                <a href="/presentation" style="text-decoration: none;">
+                    <button style="background: rgba(6, 182, 212, 0.15); border: 1px solid var(--accent-cyan); color: var(--accent-cyan); padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; font-family: 'JetBrains Mono', monospace; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                        📊 Screencast Presentation & Teleprompter
+                    </button>
+                </a>
                 <div class="meta-card"><strong>Student:</strong> Daniel Torres</div>
                 <div class="meta-card"><strong>FAU ID:</strong> Z23875984</div>
                 <div class="meta-card"><strong>Course:</strong> COT 5930</div>
@@ -879,6 +884,15 @@ Select a preset above and click 'Autonomous Containment' to execute the MCP thre
 async def serve_dashboard():
     """Serve the interactive GenSec-XDR SecOps web dashboard."""
     return HTMLResponse(content=DASHBOARD_HTML)
+
+
+@app.get("/presentation", response_class=HTMLResponse)
+async def serve_presentation():
+    """Serve the interactive Screencast Slide Deck & Teleprompter."""
+    presentation_path = CURRENT_DIR / "presentation.html"
+    if presentation_path.exists():
+        return HTMLResponse(content=presentation_path.read_text(encoding="utf-8"))
+    return HTMLResponse(content="<h1>Presentation file not found</h1>", status_code=404)
 
 
 @app.post("/api/investigate")

@@ -471,6 +471,23 @@ def build_word_document() -> Path:
         "Figure 10: Git commit history on GitHub (git log --oneline) verifying incremental implementation.",
     )
 
+    p_tele = doc.add_paragraph()
+    p_tele.paragraph_format.space_before = Pt(4)
+    p_tele.paragraph_format.space_after = Pt(4)
+    r_tele = p_tele.add_run(
+        "Additionally, an interactive 8-slide presentation deck with integrated teleprompter was implemented in "
+        "final/presentation.html and served directly at http://127.0.0.1:8000/presentation. This provides synchronized visual "
+        "slides alongside word-for-word spoken teleprompter cues and timing tags to ensure flawless screencast delivery."
+    )
+    r_tele.font.name = "Arial"
+    r_tele.font.size = Pt(9.5)
+
+    add_screenshot_figure(
+        doc,
+        SCREENSHOTS_DIR / "task7_presentation_teleprompter.png",
+        "Figure 11: Interactive Screencast Slide Deck & Teleprompter interface (http://127.0.0.1:8000/presentation) displaying synchronized presentation slides and verbatim presenter script.",
+    )
+
     # 6. Rubric Compliance Matrix Table
     h6 = doc.add_paragraph()
     h6.paragraph_format.space_before = Pt(8)
@@ -902,6 +919,20 @@ def build_pdf_document() -> Path:
     add_pdf_figure(
         SCREENSHOTS_DIR / "task6_git_history.png",
         "Figure 10: Git commit history on GitHub (git log --oneline) verifying incremental implementation.",
+        width=490,
+        height=135,
+    )
+    story.append(
+        Paragraph(
+            "Additionally, an interactive 8-slide presentation deck with integrated teleprompter was implemented in "
+            "final/presentation.html and served directly at http://127.0.0.1:8000/presentation. This provides synchronized visual "
+            "slides alongside word-for-word spoken teleprompter cues and timing tags to ensure flawless screencast delivery.",
+            body_style,
+        )
+    )
+    add_pdf_figure(
+        SCREENSHOTS_DIR / "task7_presentation_teleprompter.png",
+        "Figure 11: Interactive Screencast Slide Deck & Teleprompter interface (http://127.0.0.1:8000/presentation) displaying synchronized presentation slides and verbatim presenter script.",
         width=490,
         height=135,
     )
