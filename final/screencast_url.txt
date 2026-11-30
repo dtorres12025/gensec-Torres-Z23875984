@@ -1,0 +1,9 @@
+# Screencast Recording URL
+# Course: FAU COT 5930 - Security Engineering Systems with Generative AI
+# Term Project: GenSec-XDR Autonomous Threat Intelligence & Automated Defense
+# Student: Daniel Torres (FAU ID: Z23875984)
+# Instructor: Dr. Ionut Cardei
+# GitHub Repository: https://github.com/dtorres12025/gensec-Torres-Z23875984
+
+# Replace the URL below with your unlisted YouTube recording link:
+https://youtu.be/PENDING_RECORDING_LINK

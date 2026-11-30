@@ -1,0 +1,90 @@
+# ==============================================================================
+# FAU COT 5930: Security Engineering Systems with Generative AI
+# Term Project: GenSec-XDR Autonomous Threat Intelligence & Automated Defense
+# Student:      Daniel Torres (FAU ID: Z23875984)
+# Agent:        Google Antigravity (v2.0)
+# Repository:   https://github.com/dtorres12025/gensec-Torres-Z23875984
+# ==============================================================================
+# PROMPT ENGINEERING AUDIT LOG & AGENT INTERACTION REPLAY
+# ==============================================================================
+
+=== PROMPT 1: PROJECT INITIALIZATION & WORKSPACE CONFIGURATION ===
+Target Component: Repository Workspace & Directory Structure
+Agent Invoked: Google Antigravity (v2.0)
+
+Prompt:
+"I am completing the Final Term Project for FAU COT 5930 (Security Engineering Systems with Generative AI) taught by Dr. Ionut Cardei.
+Student: Daniel Torres | FAU ID: Z23875984 | Course Repo: gensec-Torres-Z23875984.
+
+Please initialize the term project according to Codelabs G10.3:
+1. Create directory 'final' inside our course repository.
+2. Initialize 'final/app.py' and 'final/screencast_url.txt'.
+3. Perform the initial git commit: 'initial commit for final' and push to remote origin.
+4. Prepare workspace dependencies for FastMCP, FastAPI, Pydantic, python-dotenv, and report generation."
+
+Agent Response Summary:
+Created directory `final/`, initialized placeholder files, committed as `9db5daa initial commit for final`, and pushed cleanly to remote repository `https://github.com/dtorres12025/gensec-Torres-Z23875984`.
+
+
+=== PROMPT 2: CUSTOM MCP SERVER FOR THREAT INTELLIGENCE & DEFENSIVE TASKS ===
+Target Component: final/mcp_server.py
+Agent Invoked: Google Antigravity (v2.0)
+
+Prompt:
+"Design and implement a production-grade custom MCP server in final/mcp_server.py called 'GenSec-XDR-Server' using FastMCP.
+Requirements:
+1. Student Header: Daniel Torres, FAU ID: Z23875984, Course: COT 5930.
+2. Implement custom threat intelligence and defensive capabilities NOT found in earlier course lab exercises:
+   - query_abuseipdb_reputation(ip_address: str): IP reputation, confidence score, reported abuse categories.
+   - query_virustotal_file_hash(file_hash: str): Multi-engine detection ratios, malware family classification, MITRE ATT&CK mapping.
+   - query_alienvault_otx_indicators(indicator: str): Threat actor attribution (e.g. APT29, FIN7) and active campaign pulses.
+   - query_shodan_host_exposure(ip_address: str): Open ports, exposed services (SSH, Redis, Tomcat), and unpatched CVEs.
+   - cve_epss_exploit_lookup(cve_id: str): CVSS v3.1 base score, EPSS probability, and CISA KEV status.
+   - revoke_and_rotate_cloud_credentials(provider, key_id, identity): Emergency invalidation and cryptographic token rotation for AWS/GCP/Azure keys.
+   - synthesize_host_firewall_rule(action, ip_address, direction, platform): Platform-native firewall block rule generation with safe allowlisting (prevents self-denial-of-service on DNS / localhost).
+   - analyze_auth_log_forensics(log_text): Multi-line authentication log parser detecting SSH brute force, privilege escalation, and web shells.
+   - generate_nist_incident_report(incident_id, severity, indicators, actions_taken): Synthesizes formal NIST SP 800-61 Rev. 2 incident reports.
+3. Expose MCP Resources ('system://threat-feed', 'system://containment-status') and MCP Prompts.
+4. Zero hardcoded API keys; loads from .env or os.getenv with verified deterministic fallbacks.
+5. Provide a standalone test suite triggered via 'python final/mcp_server.py --test' demonstrating 100% test pass rate."
+
+Agent Response Summary:
+Engineered `final/mcp_server.py` with all 9 tools, full PEP 257 docstrings, typing annotations, deterministic telemetry cache, and standalone diagnostic test suite. Verified with 9/9 tests passing.
+
+
+=== PROMPT 3: AGENTIC APPLICATION, ASYNC MCP CLIENT & DEFENSIVE SKILLS ===
+Target Component: final/app.py
+Agent Invoked: Google Antigravity (v2.0)
+
+Prompt:
+"Create the agentic application in final/app.py that orchestrates our custom MCP server and specialized skills:
+1. Implement 'MCPClientManager' connecting asynchronously to final/mcp_server.py via stdio (mcp.client.stdio.stdio_client), dynamically discovering exposed tools.
+2. Implement modular security skills:
+   - ThreatInvestigationSkill: Regex IOC extraction, multi-source threat intelligence correlation, composite threat scoring (0-100).
+   - ActiveContainmentSkill: Policy-driven firewall rule synthesis and cloud credential revocation.
+   - IncidentForensicsAndReportingSkill: Log forensics correlation and NIST SP 800-61 Rev. 2 incident documentation.
+3. Coordinate skills inside 'GenSecXDRAgent' reasoning-and-acting pipeline.
+4. Deliver multi-runtime support:
+   - Automated CLI Benchmark (--test / --demo): Runs standardized incident scenarios and outputs formal Rubric Capabilities and Limitations evaluation.
+   - Interactive REPL (--interactive): Console loop for SecOps analysts.
+   - Embedded FastAPI Web Dashboard (--serve): Dark-mode cybersecurity UI at http://127.0.0.1:8000 with 1-click incident presets, real-time scorecards, and live JSON report inspection."
+
+Agent Response Summary:
+Created `final/app.py` unifying the async MCP client, ReAct agent coordinator, FastAPI web interface, and automated benchmark CLI suite. Verified benchmark passing with 100% success rate.
+
+
+=== PROMPT 4: SUBMISSION REPORT BUILDER (.DOCX & .PDF) ===
+Target Component: final/build_final_docx.py
+Agent Invoked: Google Antigravity (v2.0)
+
+Prompt:
+"Create an automated build script in final/build_final_docx.py that compiles our final project submission document into both Word (.docx) and PDF (.pdf) formats matching the course template:
+1. Document Title: 'FAU COT 5930 - Term Project: GenSec-XDR Autonomous Threat Intelligence & Automated Defense'.
+2. Header fields: Student Name (Daniel Torres), FAU ID (Z23875984), Screencast Recording URL, GitHub Repository URL.
+3. Detailed Executive Summary, Architecture Diagram, Threat Intelligence Flow, and Custom Functionality Added.
+4. Embedded high-resolution screenshots of prompts, agent replies, and code execution.
+5. Formal Rubric Evaluation Table covering Capabilities, Limitations, Code Quality, and Screencast Sequencing.
+6. Generate both final/project-Z23875984.docx and final/project-Z23875984.pdf (as well as copying to the Project workspace)."
+
+Agent Response Summary:
+Engineered `final/build_final_docx.py` using python-docx and reportlab to generate publication-grade submission documents with all metadata, architecture diagrams, prompt logs, and evaluation metrics.
