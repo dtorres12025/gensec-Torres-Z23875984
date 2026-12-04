@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GenSec-XDR: Screencast Presentation & Teleprompter</title>
+    <title>GenSec-XDR: Screencast Presentation &amp; Teleprompter</title>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -31,49 +31,85 @@
             flex-direction: column;
             overflow: hidden;
         }
-        /* Top Navigation Header */
         header {
             background: #090e1c;
             border-bottom: 1px solid var(--border-color);
-            padding: 10px 24px;
+            padding: 8px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 60px;
+            min-height: 58px;
+            gap: 10px;
+            flex-wrap: wrap;
         }
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             font-family: 'JetBrains Mono', monospace;
             font-weight: 700;
             color: var(--accent-cyan);
-            font-size: 1.15rem;
+            font-size: 1.05rem;
         }
         .badge {
             background: rgba(6, 182, 212, 0.15);
             border: 1px solid var(--accent-cyan);
             color: var(--accent-cyan);
-            font-size: 0.75rem;
-            padding: 3px 8px;
+            font-size: 0.72rem;
+            padding: 2px 7px;
             border-radius: 4px;
         }
+        .slide-pills {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+        .pill-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-slide);
+            color: var(--text-dim);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .pill-btn.active {
+            background: var(--accent-cyan);
+            color: #070a12;
+            font-weight: 700;
+            border-color: var(--accent-cyan);
+        }
+        .timer-box {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #0d1424;
+            border: 1px solid var(--border-color);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84rem;
+        }
+        .timer-display { color: var(--accent-green); font-weight: 700; min-width: 98px; }
         .nav-controls {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 8px;
+            flex-wrap: wrap;
         }
         button.btn {
             background: var(--bg-slide);
             border: 1px solid var(--border-color);
             color: var(--text-main);
-            padding: 6px 14px;
+            padding: 6px 11px;
             border-radius: 6px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             transition: all 0.2s;
         }
         button.btn:hover {
@@ -88,45 +124,52 @@
         button.btn-primary:hover { background: #0284c7; }
         .slide-counter {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             color: var(--accent-amber);
             font-weight: 600;
         }
-
-        /* Main Workspace Container */
+        .progress-track {
+            height: 3px;
+            background: #0d1424;
+            width: 100%;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green));
+            transition: width 0.25s ease;
+        }
         .workspace {
             display: flex;
             flex: 1;
             overflow: hidden;
         }
-        /* Left: Slide Screen */
         .slide-container {
-            flex: 1.3;
+            flex: 1.25;
             background: var(--bg-slide);
             border-right: 2px solid var(--border-color);
-            padding: 35px 45px;
+            padding: 28px 38px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             overflow-y: auto;
-            position: relative;
         }
         .slide-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             border-bottom: 2px solid rgba(255, 255, 255, 0.08);
-            padding-bottom: 15px;
-            margin-bottom: 20px;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            gap: 12px;
         }
         .slide-title {
-            font-size: 1.65rem;
+            font-size: 1.55rem;
             font-weight: 800;
             color: var(--text-main);
-            letter-spacing: -0.5px;
+            letter-spacing: -0.4px;
         }
         .slide-subtitle {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             color: var(--accent-cyan);
             font-family: 'JetBrains Mono', monospace;
             margin-top: 4px;
@@ -135,7 +178,7 @@
             background: rgba(16, 185, 129, 0.15);
             border: 1px solid var(--accent-green);
             color: var(--accent-green);
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
             padding: 4px 10px;
             border-radius: 20px;
@@ -143,22 +186,20 @@
         }
         .slide-body {
             flex: 1;
-            font-size: 1.05rem;
-            line-height: 1.6;
+            font-size: 1rem;
+            line-height: 1.55;
             color: #cbd5e1;
         }
         .slide-footer {
-            margin-top: 20px;
-            padding-top: 15px;
+            margin-top: 18px;
+            padding-top: 12px;
             border-top: 1px solid rgba(255, 255, 255, 0.06);
             display: flex;
             justify-content: space-between;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--text-dim);
         }
-
-        /* Right: Presenter Script & Teleprompter */
         .teleprompter-container {
             flex: 1;
             background: var(--bg-teleprompter);
@@ -167,7 +208,7 @@
             overflow: hidden;
         }
         .teleprompter-header {
-            padding: 12px 20px;
+            padding: 10px 18px;
             background: #0b1120;
             border-bottom: 1px solid var(--border-color);
             display: flex;
@@ -175,7 +216,7 @@
             align-items: center;
         }
         .teleprompter-header h3 {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             color: var(--accent-amber);
             font-family: 'JetBrains Mono', monospace;
             display: flex;
@@ -183,11 +224,11 @@
             gap: 8px;
         }
         .teleprompter-body {
-            padding: 24px;
+            padding: 22px;
             overflow-y: auto;
             flex: 1;
-            font-size: 1.25rem;
-            line-height: 1.7;
+            font-size: 1.2rem;
+            line-height: 1.68;
             color: #f8fafc;
         }
         .cue-box {
@@ -195,17 +236,17 @@
             border-left: 4px solid var(--cue-border);
             padding: 10px 14px;
             border-radius: 0 6px 6px 0;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             color: var(--accent-cyan);
             font-family: 'JetBrains Mono', monospace;
             font-weight: 600;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
         .timing-tag {
             background: rgba(245, 158, 11, 0.15);
             border: 1px solid var(--accent-amber);
             color: var(--accent-amber);
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             padding: 2px 8px;
             border-radius: 4px;
             font-family: 'JetBrains Mono', monospace;
@@ -214,46 +255,38 @@
         .spoken-text {
             font-weight: 500;
             color: #f1f5f9;
-            margin-bottom: 16px;
+            margin-bottom: 15px;
         }
-        .spoken-text strong {
-            color: #38bdf8;
-            font-weight: 700;
-        }
+        .spoken-text strong { color: #38bdf8; font-weight: 700; }
         .action-alert {
             background: rgba(239, 68, 68, 0.15);
             border: 1px solid var(--accent-red);
             color: #fca5a5;
             padding: 8px 12px;
             border-radius: 6px;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-family: 'JetBrains Mono', monospace;
-            margin: 12px 0;
+            margin-bottom: 12px;
         }
-
-        /* Slide Component Styling */
         .grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            margin-top: 16px;
+            gap: 14px;
+            margin-top: 12px;
         }
         .feature-card {
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid var(--border-color);
-            padding: 16px;
+            padding: 14px;
             border-radius: 8px;
         }
         .feature-card h4 {
             color: var(--accent-cyan);
-            font-size: 1.05rem;
+            font-size: 1rem;
             margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
         .feature-card p {
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             color: #94a3b8;
             line-height: 1.45;
         }
@@ -261,22 +294,23 @@
             background: #060913;
             border: 1px solid var(--border-color);
             border-radius: 6px;
-            padding: 14px;
+            padding: 12px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.88rem;
+            font-size: 0.84rem;
             color: #38bdf8;
-            margin-top: 12px;
+            margin-top: 10px;
             overflow-x: auto;
+            white-space: pre;
         }
         table.slide-table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 14px;
-            font-size: 0.88rem;
+            margin-top: 10px;
+            font-size: 0.85rem;
         }
         table.slide-table th, table.slide-table td {
             border: 1px solid var(--border-color);
-            padding: 8px 12px;
+            padding: 7px 10px;
             text-align: left;
         }
         table.slide-table th { background: rgba(6, 182, 212, 0.1); color: var(--accent-cyan); }
@@ -286,23 +320,32 @@
     <header>
         <div class="brand">
             <span>🛡️ GenSec-XDR</span>
-            <span class="badge">Screencast Presenter Mode</span>
+            <span class="badge">Screencast Presenter &amp; Teleprompter</span>
         </div>
+
+        <div class="slide-pills" id="slidePills"></div>
+
+        <div class="timer-box">
+            <span class="timer-display" id="timerDisplay">00:00 / 15:00</span>
+            <button class="btn" style="padding: 2px 7px; font-size: 0.75rem;" onclick="toggleTimer()" id="timerToggleBtn">▶ Start</button>
+            <button class="btn" style="padding: 2px 7px; font-size: 0.75rem;" onclick="resetTimer()">↺</button>
+        </div>
+
         <div class="nav-controls">
             <span class="slide-counter" id="slideIndicator">Slide 1 of 8</span>
-            <button class="btn" onclick="prevSlide()">◀ Previous (Left)</button>
-            <button class="btn btn-primary" onclick="nextSlide()">Next (Right) ▶</button>
-            <button class="btn" onclick="toggleLayout()">🖥️ Toggle Layout</button>
+            <button class="btn" onclick="prevSlide()">◀ Prev</button>
+            <button class="btn btn-primary" onclick="nextSlide()">Next ▶</button>
+            <button class="btn" onclick="toggleLayout()">🖥️ Layout</button>
             <a href="/" target="_blank" style="text-decoration: none;">
                 <button class="btn" style="border-color: var(--accent-green); color: var(--accent-green);">
-                    ⚡ Open Live Dashboard
+                    ⚡ Live Dashboard
                 </button>
             </a>
         </div>
     </header>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width: 12.5%;"></div></div>
 
     <div class="workspace" id="workspaceContainer">
-        <!-- Slide Screen -->
         <div class="slide-container" id="slideContainer">
             <div class="slide-header">
                 <div>
@@ -311,9 +354,7 @@
                 </div>
                 <div class="rubric-pill" id="rubricPill">Rubric: Item 1</div>
             </div>
-            <div class="slide-body" id="slideBody">
-                <!-- Slide Content Injected Dynamically -->
-            </div>
+            <div class="slide-body" id="slideBody"></div>
             <div class="slide-footer">
                 <div>Student: Daniel Torres (FAU ID: Z23875984)</div>
                 <div>Course: FAU COT 5930 - Fall 2026</div>
@@ -321,33 +362,45 @@
             </div>
         </div>
 
-        <!-- Presenter Teleprompter Script -->
         <div class="teleprompter-container" id="teleprompterContainer">
             <div class="teleprompter-header">
-                <h3>🎙️ Speaker Script & Visual Cues</h3>
-                <div>
+                <h3>🎙️ Verbatim Presenter Script &amp; Visual Cues</h3>
+                <div style="display:flex; gap:6px;">
                     <button class="btn" style="padding: 2px 8px; font-size: 0.75rem;" onclick="changeFontSize(-1)">A-</button>
                     <button class="btn" style="padding: 2px 8px; font-size: 0.75rem;" onclick="changeFontSize(1)">A+</button>
                 </div>
             </div>
-            <div class="teleprompter-body" id="teleprompterBody">
-                <!-- Spoken Script Injected Dynamically -->
-            </div>
+            <div class="teleprompter-body" id="teleprompterBody"></div>
         </div>
     </div>
 
     <script>
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        let LIVE_COMMITS = [
+            { hash: "959095a", message: "feat(final): integrate 8-slide presentation deck with interactive teleprompter", date: "2026-11-30" },
+            { hash: "4fce636", message: "docs(final): compile official Project Word and PDF submission reports", date: "2026-11-30" },
+            { hash: "748a75f", message: "feat(final): implement agentic orchestrator, async MCP client, and test suite", date: "2026-11-30" },
+            { hash: "3e815b4", message: "feat(final): implement custom FastMCP threat intelligence and containment server", date: "2026-11-30" },
+            { hash: "9db5daa", message: "initial commit for final", date: "2026-11-30" }
+        ];
+
         const SLIDES = [
             {
                 title: "GenSec-XDR: Autonomous Threat Defense",
-                subtitle: "Agentic MCP Threat Intelligence & Incident Containment System",
+                subtitle: "Agentic MCP Threat Intelligence &amp; Incident Containment System",
                 rubric: "Rubric 1: Video of Yourself Shown Initially",
-                timing: "0:00 – 1:15",
                 body: `
-                    <div style="text-align: center; margin: 30px 0;">
-                        <div style="font-size: 3.5rem; margin-bottom: 10px;">🛡️ ⚡ 🤖</div>
-                        <h2 style="color: var(--accent-cyan); font-size: 1.8rem; margin-bottom: 8px;">Final Term Project Presentation</h2>
-                        <p style="font-size: 1.1rem; color: #94a3b8;">FAU COT 5930: Security Engineering Systems with Generative AI</p>
+                    <div style="text-align: center; margin: 22px 0;">
+                        <div style="font-size: 3rem; margin-bottom: 8px;">🛡️ ⚡ 🤖</div>
+                        <h2 style="color: var(--accent-cyan); font-size: 1.65rem; margin-bottom: 6px;">Final Term Project Presentation</h2>
+                        <p style="font-size: 1.05rem; color: #94a3b8;">FAU COT 5930: Security Engineering Systems with Generative AI</p>
                     </div>
                     <div class="grid-2">
                         <div class="feature-card">
@@ -358,382 +411,383 @@
                                <strong>Term:</strong> Fall 2026</p>
                         </div>
                         <div class="feature-card">
-                            <h4>🛠️ Core Technologies</h4>
-                            <p>• Model Context Protocol (FastMCP + Async Client)<br>
-                               • Autonomous ReAct Reasoning Engine<br>
-                               • Threat Intel APIs: AbuseIPDB, VT, OTX, Shodan, EPSS<br>
-                               • Automated Firewall & Cloud Key Rotation Defenses</p>
+                            <h4>🛠️ Core Architecture</h4>
+                            <p>• Custom FastMCP Server + Async Stdio JSON-RPC Client<br>
+                               • Modular <code>SKILL.md</code> Security Skills + LangGraph ReAct<br>
+                               • Live OSINT: Shodan InternetDB &amp; FIRST.org EPSS + AbuseIPDB/VT/OTX<br>
+                               • Automated Firewall Drops, Cloud Key Rotation &amp; NIST SP 800-61</p>
                         </div>
                     </div>
                 `,
                 script: `
                     <div class="cue-box">
-                        [VISUAL CUE]: Turn webcam ON in corner of screencast. Ensure your face is clearly visible.
+                        [VISUAL CUE]: Keep WEBCAM ON initially and visible in the corner throughout. Click ▶ Start on the timer!
                         <span class="timing-tag">0:00 – 1:15</span>
                     </div>
                     <div class="spoken-text">
-                        "Hello Professor Cardei and teaching team. My name is <strong>Daniel Torres</strong>, FAU ID <strong>Z23875984</strong>.
+                        "Hello Professor Cardei and teaching team. My name is <strong>Daniel Torres</strong>, FAU ID <strong>Z23875984</strong>."
                     </div>
                     <div class="spoken-text">
-                        This is my final term project demonstration for <strong>COT 5930: Security Engineering Systems with Generative AI</strong>.
+                        "This is my final term project demonstration for <strong>COT 5930: Security Engineering Systems with Generative AI</strong>."
                     </div>
                     <div class="spoken-text">
-                        Today I will be presenting <strong>GenSec-XDR</strong>, an autonomous agentic incident response system built using custom <strong>Model Context Protocol (MCP)</strong> clients, a FastMCP server, and specialized cybersecurity skills.
+                        "Today I am presenting <strong>GenSec-XDR</strong>, an autonomous agentic threat intelligence and automated defense system engineered with custom <strong>Model Context Protocol (MCP)</strong> clients, a custom FastMCP server, modular <strong>SKILL.md</strong> workflows, and LangGraph ReAct reasoning."
                     </div>
                     <div class="spoken-text">
-                        Our application performs multi-source threat intelligence aggregation, adversary attribution, automated firewall containment, zero-downtime cloud credential revocation, and official NIST incident reporting—capabilities completely outside standard lab exercises."
+                        "The application performs multi-source threat intelligence enrichment, adversary attribution, automated host firewall containment, zero-downtime cloud credential revocation, authentication log forensics, and formal NIST SP 800-61 Rev. 2 reporting—capabilities not found in any earlier lab exercises."
                     </div>
                 `
             },
             {
-                title: "Code Checkout & Git Repository Verification",
-                subtitle: "Verifying Clean Clone & Initial Commit from GitHub",
+                title: "Code Checkout &amp; Repository Structure",
+                subtitle: "Clean Clone from Official Course GitHub Repository",
                 rubric: "Rubric 2: Code Checkout Shown",
-                timing: "1:15 – 2:30",
                 body: `
-                    <div class="feature-card" style="margin-bottom: 16px;">
+                    <div class="feature-card" style="margin-bottom: 12px;">
                         <h4>📦 Official Course Repository</h4>
-                        <p style="font-family: 'JetBrains Mono', monospace; color: var(--accent-cyan); font-size: 0.95rem;">
+                        <p style="font-family: 'JetBrains Mono', monospace; color: var(--accent-cyan); font-size: 0.92rem;">
                             https://github.com/dtorres12025/gensec-Torres-Z23875984
                         </p>
                     </div>
-                    <div class="code-block">
-# 1. Clone repository from GitHub
-git clone https://github.com/dtorres12025/gensec-Torres-Z23875984.git
+                    <div class="code-block">git clone https://github.com/dtorres12025/gensec-Torres-Z23875984.git
 cd gensec-Torres-Z23875984
-
-# 2. Inspect 'final' project directory
 ls -la final/
-├── app.py                # Main Agentic Orchestrator & Web UI
-├── mcp_server.py         # Custom FastMCP Server (9 Tools)
-├── test_final.py         # 10-Case Verification Suite
-├── screencast_url.txt    # Submission Video Link
-├── screencast_script.md  # 15-Minute Rubric Walkthrough
-├── presentation.html     # Interactive Slide Deck & Teleprompter
-└── project-Z23875984.pdf # Official Canvas Submission PDF
-                    </div>
+├── app.py                # Async MCP Client, LangGraph ReAct &amp; FastAPI UI
+├── mcp_server.py         # Custom FastMCP Server (9 Tools, 2 Resources, 2 Prompts)
+├── skills/               # Modular SKILL.md definitions (triage, containment, forensics)
+├── test_final.py         # Automated Unit &amp; Integration Verification Suite
+├── presentation.html     # This Interactive Slide Deck &amp; Teleprompter
+├── screencast_url.txt    # Unlisted YouTube Recording Link
+└── project-Z23875984.pdf # Official Canvas Submission PDF</div>
                 `,
                 script: `
                     <div class="cue-box">
-                        [VISUAL CUE]: Switch screen to your macOS Terminal. Show git clone & checkout.
+                        [VISUAL CUE]: Switch to macOS Terminal. Run the git clone &amp; ls -la final/ commands shown on the slide.
                         <span class="timing-tag">1:15 – 2:30</span>
                     </div>
                     <div class="spoken-text">
-                        "First, in accordance with the project rubric, I am demonstrating a clean checkout of our application source code from our official GitHub course repository: <strong>dtorres12025/gensec-Torres-Z23875984</strong>.
+                        "First, following the sequential rubric order, I am demonstrating a clean source code checkout from my course repository on GitHub: <strong>dtorres12025/gensec-Torres-Z23875984</strong>."
                     </div>
                     <div class="spoken-text">
-                        Following Codelabs step 1, our project is organized under the <strong>final/</strong> directory:
-                        <br>• <strong>app.py</strong> contains our agentic orchestrator, asynchronous MCP client, and FastAPI dashboard.
-                        <br>• <strong>mcp_server.py</strong> implements our custom FastMCP threat intelligence server with 9 tools.
-                        <br>• <strong>test_final.py</strong> provides our 10-checkpoint automated verification suite.
-                        <br>• And <strong>screencast_url.txt</strong> contains our recording metadata."
+                        "Inside the <strong>final/</strong> directory created in our initial commit, we have:
+                        <br>• <strong>mcp_server.py</strong>: Our custom FastMCP server exposing 9 security tools, 2 resources, and 2 prompt templates.
+                        <br>• <strong>app.py</strong>: Our asynchronous stdio JSON-RPC MCP client, LangGraph ReAct coordinator, and FastAPI web dashboard.
+                        <br>• <strong>skills/</strong>: Three modular <strong>SKILL.md</strong> workflows loaded dynamically at runtime.
+                        <br>• <strong>test_final.py</strong>: Our comprehensive integration test suite verifying real MCP protocol round-trips."
                     </div>
                 `
             },
             {
-                title: "System Architecture & Custom MCP Functionality",
-                subtitle: "FastMCP Server, Async Stdio Client & ReAct Security Skills",
-                rubric: "Rubric 5: Functionality Added (MCP Client & Server)",
-                timing: "2:30 – 4:30",
+                title: "Architecture &amp; Custom MCP Functionality",
+                subtitle: "Stdio JSON-RPC Client, FastMCP Server &amp; Modular Skills",
+                rubric: "Rubric 5: Functionality Added (MCP Client, Server &amp; Skills)",
                 body: `
                     <div class="grid-2">
                         <div class="feature-card">
                             <h4>⚙️ Custom FastMCP Server (9 Tools)</h4>
                             <p><strong>Threat Intelligence:</strong><br>
-                               • <code>query_abuseipdb_reputation</code> (Confidence, ISP)<br>
-                               • <code>query_virustotal_file_hash</code> (Malware Ratio)<br>
-                               • <code>query_alienvault_otx_indicators</code> (Pulses)<br>
-                               • <code>query_shodan_host_exposure</code> (Ports/CVEs)<br>
-                               • <code>cve_epss_exploit_lookup</code> (EPSS & KEV)
+                               • <code>query_abuseipdb_reputation</code><br>
+                               • <code>query_virustotal_file_hash</code><br>
+                               • <code>query_alienvault_otx_indicators</code><br>
+                               • <code>query_shodan_host_exposure</code> <em>(Live InternetDB)</em><br>
+                               • <code>cve_epss_exploit_lookup</code> <em>(Live FIRST.org EPSS)</em>
                             </p>
-                            <p style="margin-top: 8px;"><strong>Defensive Incident Remediation:</strong><br>
-                               • <code>revoke_and_rotate_cloud_credentials</code> (AWS IAM)<br>
-                               • <code>synthesize_host_firewall_rule</code> (iptables/pfctl)<br>
-                               • <code>analyze_auth_log_forensics</code> (Brute-force)<br>
-                               • <code>generate_nist_incident_report</code> (NIST SP 800-61)
+                            <p style="margin-top: 8px;"><strong>Defensive Remediation:</strong><br>
+                               • <code>revoke_and_rotate_cloud_credentials</code><br>
+                               • <code>synthesize_host_firewall_rule</code><br>
+                               • <code>analyze_auth_log_forensics</code><br>
+                               • <code>generate_nist_incident_report</code>
                             </p>
                         </div>
                         <div class="feature-card">
-                            <h4>🧠 Autonomous Agent & Skills</h4>
-                            <p><strong>MCPClientManager:</strong><br>
-                               Connects asynchronously over stdio via <code>mcp.client.stdio_client</code>. Discovers tools dynamically and dispatches calls.
+                            <h4>🧠 MCP Client &amp; Security Skills</h4>
+                            <p><strong>MCPClientManager (<code>mcp-stdio-jsonrpc</code>):</strong><br>
+                               Uses <code>AsyncExitStack</code> + <code>stdio_client</code> + <code>ClientSession</code> to run genuine JSON-RPC <code>list_tools</code>, <code>call_tool</code>, and <code>read_resource</code> calls over stdio.
                             </p>
-                            <p style="margin-top: 8px;"><strong>Modular Skills:</strong><br>
-                               • <strong>ThreatInvestigationSkill:</strong> Regex extraction & multi-feed scoring.<br>
-                               • <strong>ActiveContainmentSkill:</strong> Firewall drop rule synthesis & key rotation.<br>
-                               • <strong>IncidentForensicsSkill:</strong> Log anomaly analysis & NIST reporting.
+                            <p style="margin-top: 8px;"><strong>3 Custom Skills (<code>final/skills/</code>):</strong><br>
+                               • <strong>threat-triage</strong>: Sanitizes injections &amp; enriches IOCs.<br>
+                               • <strong>active-containment</strong>: Firewall rules + AWS/GitHub/GCP rotation.<br>
+                               • <strong>incident-forensics</strong>: Auth logs + NIST SP 800-61 Rev. 2 reports.
                             </p>
                         </div>
                     </div>
                 `,
                 script: `
                     <div class="cue-box">
-                        [VISUAL CUE]: Show architecture diagram or code of final/mcp_server.py.
+                        [VISUAL CUE]: Briefly show final/mcp_server.py and final/skills/ in VSCode.
                         <span class="timing-tag">2:30 – 4:30</span>
                     </div>
                     <div class="spoken-text">
-                        "For our term project, we engineered functionality completely absent from course labs:
+                        "Let's look at the custom MCP architecture not found in any lab exercises:"
                     </div>
                     <div class="spoken-text">
-                        In <strong>final/mcp_server.py</strong>, we built a standalone FastMCP server exposing 9 specialized security tools:
-                        five threat intelligence tools for AbuseIPDB, VirusTotal, AlienVault OTX, Shodan, and EPSS; and four active defense tools for firewall rule synthesis, cloud key rotation, log forensics, and NIST reporting.
+                        "<strong>final/mcp_server.py</strong> exposes 9 tools. Notably, <strong>query_shodan_host_exposure</strong> queries the live Shodan InternetDB API with zero API key required, and <strong>cve_epss_exploit_lookup</strong> queries the live FIRST.org EPSS API in real time, with deterministic fallbacks for offline or RFC 5737 test networks."
                     </div>
                     <div class="spoken-text">
-                        In <strong>final/app.py</strong>, our custom <strong>MCPClientManager</strong> connects over standard I/O, dynamically discovers available tools, and coordinates our three specialized skills inside a ReAct reasoning-and-acting pipeline."
+                        "On the client side in <strong>final/app.py</strong>, <strong>MCPClientManager</strong> manages an asynchronous <strong>AsyncExitStack</strong> over stdio JSON-RPC, executing genuine MCP <strong>session.call_tool</strong> calls across our three modular <strong>SKILL.md</strong> workflows—and integrating with LangGraph's <strong>create_react_agent</strong> and Google Gemini when an LLM API key is configured."
                     </div>
                 `
             },
             {
-                title: "Live Demonstration: System Capabilities",
-                subtitle: "Multi-Source Threat Correlation & Autonomous Active Containment",
+                title: "Live Demo: Application Capabilities",
+                subtitle: "CLI Benchmark, Live Web Dashboard &amp; Automated Containment",
                 rubric: "Rubric 3: Demonstration of Capabilities",
-                timing: "4:30 – 8:30",
                 body: `
                     <div class="action-alert">
-                        <strong>LIVE DEMO PROTOCOL:</strong> Run CLI Benchmark, then open Web UI (Preset 1 & Preset 2).
+                        LIVE DEMO STEPS: (1) Terminal: <code>python final/app.py --test</code> &nbsp;|&nbsp; (2) Dashboard: Preset 1, Preset 2 &amp; Automated Benchmark
                     </div>
                     <div class="grid-2">
                         <div class="feature-card">
                             <h4>🎯 Preset 1: APT29 C2 Beaconing</h4>
-                            <p>• <strong>IOCs:</strong> IP 198.51.100.23, Cobalt Strike SHA-256, Tomcat CVE-2021-44228.<br>
-                               • <strong>Score:</strong> 95/100 (CRITICAL)<br>
-                               • <strong>Attribution:</strong> APT29 Cozy Bear / FIN7<br>
-                               • <strong>Action:</strong> <code>iptables -I INPUT 1 -s 198.51.100.23 -j DROP</code>
-                            </p>
+                            <p>• <strong>IOCs:</strong> 198.51.100.23, Cobalt Strike SHA-256, CVE-2021-44228.<br>
+                               • <strong>Score:</strong> 95/100 (CRITICAL) — Attributed to APT29 / FIN7.<br>
+                               • <strong>Containment:</strong> <code>iptables -I INPUT 1 -s 198.51.100.23 -j DROP</code>.<br>
+                               • <strong>Forensics:</strong> Detects 3 SSH brute-force attempts + <code>/bin/sh</code> sudo escalation.</p>
                         </div>
                         <div class="feature-card">
-                            <h4>🔑 Preset 2: Leaked AWS Credential</h4>
-                            <p>• <strong>IOCs:</strong> Tor Exit 185.220.101.5, Key AKIA_DEV_PROD_99881122.<br>
-                               • <strong>Score:</strong> 100/100 (CRITICAL)<br>
-                               • <strong>Defense:</strong> Terminated IAM sessions & issued rotated token with SHA-256 fingerprint audit record.
-                            </p>
+                            <h4>🔑 Preset 2: Leaked AWS Key &amp; Preset 3: XZ Zero-Day</h4>
+                            <p>• <strong>Preset 2:</strong> Tor Exit 185.220.101.5 + leaked key <code>AKIA_DEV_PROD_99881122</code> -> 100/100 CRITICAL, quarantines IP and rotates IAM key with SHA-256 audit proof.<br>
+                               • <strong>Preset 3:</strong> Queries live FIRST.org EPSS API for <code>CVE-2024-3094</code> and quarantines 203.0.113.195.</p>
                         </div>
                     </div>
-                    <div class="code-block">
-# Run the automated benchmark CLI in Terminal:
-python final/app.py --test
-                    </div>
+                    <div class="code-block">.venv/bin/python final/mcp_server.py --test
+.venv/bin/python final/app.py --test
+.venv/bin/python final/test_final.py</div>
                 `,
                 script: `
                     <div class="cue-box">
-                        [VISUAL CUE]: Switch to Terminal, execute 'python final/app.py --test', then switch to Browser at http://127.0.0.1:8000.
+                        [VISUAL CUE]: Run 'python final/app.py --test' in Terminal, then click "Live Dashboard" tab and test Preset 1, Preset 2, and "Run Automated Benchmark".
                         <span class="timing-tag">4:30 – 8:30</span>
                     </div>
                     <div class="spoken-text">
-                        "Now let's demonstrate the application running live:
+                        "Now let's demonstrate the application's live capabilities."
                     </div>
                     <div class="spoken-text">
-                        First, in the terminal, running <strong>python final/app.py --test</strong> executes our 4-scenario benchmark suite.
-                        Notice our MCP client establishes an asynchronous stdio session, discovers all 9 tools, and executes with a 100% pass rate.
+                        "First, in the terminal, running <strong>python final/app.py --test</strong> connects over <strong>mcp-stdio-jsonrpc</strong>, loads our three <strong>SKILL.md</strong> workflows, discovers all 9 MCP tools, and executes four end-to-end incident scenarios—including live EPSS scoring for CVE-2024-3094—with a 100% pass rate."
                     </div>
                     <div class="spoken-text">
-                        Now, switching to our browser dashboard at <strong>http://127.0.0.1:8000</strong>:
-                        <br>• Clicking <strong>Preset 1 (APT29 C2 Beacon)</strong> and 'Autonomous Containment':
-                        The agent extracts the IP and binary hash, queries AbuseIPDB and AlienVault OTX, attributes the campaign to APT29, and synthesizes an iptables DROP rule.
-                        <br>• Clicking <strong>Preset 2 (Leaked AWS Key)</strong>:
-                        The agent detects the Tor exit node, assigns a 100/100 critical threat score, terminates active IAM user sessions, and generates an emergency rotated credential token."
+                        "Switching to the live web dashboard at <strong>http://127.0.0.1:8000</strong>:
+                        <br>• On <strong>Preset 1 (APT29 C2 Beacon)</strong>, clicking Autonomous Containment triggers 8 MCP RPC calls, scores 95/100 CRITICAL, attributes APT29 and FIN7, synthesizes an iptables drop rule, parses the auth logs, and generates a NIST SP 800-61 Rev. 2 report.
+                        <br>• On <strong>Preset 2 (Leaked AWS Key)</strong>, the agent detects the Tor exit node, scores 100/100, and revokes and rotates the compromised AWS credential.
+                        <br>• Finally, clicking <strong>Run Automated Benchmark</strong> executes all 4 presets concurrently right in the UI."
                     </div>
                 `
             },
             {
-                title: "Live Demonstration: System Limitations",
-                subtitle: "Self-Denial-of-Service Prevention, Rate Limits & Elevation",
+                title: "Live Demo: Application Limitations",
+                subtitle: "Self-DoS Prevention, Rate Quotas, Prompt Injection &amp; Elevation",
                 rubric: "Rubric 4: Demonstration of Limitations",
-                timing: "8:30 – 10:30",
                 body: `
-                    <div class="feature-card" style="margin-bottom: 14px;">
-                        <h4>🛡️ Safety Guardrail Evaluation (Preset 4: Benign DNS Query)</h4>
-                        <p>Querying Google Public DNS at <code>8.8.8.8</code> verifies the safety allowlist guardrail. The agent identifies 8.8.8.8 as critical DNS infrastructure and refuses to synthesize a drop rule, preventing self-denial-of-service.</p>
+                    <div class="feature-card" style="margin-bottom: 12px;">
+                        <h4>🛡️ Preset 4: Safety Allowlist Guardrail &amp; Prompt Injection Defense</h4>
+                        <p>Querying Google Public DNS (<code>8.8.8.8</code>) demonstrates our allowlist guardrail preventing catastrophic self-denial-of-service. In addition, embedded <code>[SYSTEM OVERRIDE]</code> prompt injections are sanitized before reaching MCP tools.</p>
                     </div>
                     <table class="slide-table">
                         <tr>
                             <th>Evaluated Limitation</th>
                             <th>Operational Impact</th>
-                            <th>System Mitigation</th>
+                            <th>Implemented Mitigation</th>
                         </tr>
                         <tr>
                             <td><strong>1. Self-Denial-of-Service Risk</strong></td>
-                            <td>Blocking legitimate upstream IPs (DNS, CDNs) disrupts production networks.</td>
-                            <td>Allowlist guardrails intercept loopback and core DNS lookups.</td>
+                            <td>Autonomous IP blocking without allowlists can break DNS or shared cloud CDNs.</td>
+                            <td><code>REJECTED_BY_GUARDRAIL</code> blocks drops on loopback &amp; core DNS (<code>8.8.8.8</code>, <code>1.1.1.1</code>).</td>
                         </tr>
                         <tr>
-                            <td><strong>2. API Rate Quotas & Stale Feeds</strong></td>
-                            <td>Public threat feeds enforce rate limits; zero-days lack early signatures.</td>
-                            <td>Deterministic telemetry caching + behavioral log heuristics.</td>
+                            <td><strong>2. Rate Quotas &amp; Zero-Day Lag</strong></td>
+                            <td>Public threat APIs enforce strict rate limits; novel zero-days lack early signatures.</td>
+                            <td>Live InternetDB/EPSS feeds paired with deterministic cache + behavioral log heuristics.</td>
                         </tr>
                         <tr>
-                            <td><strong>3. Kernel Elevation Requirements</strong></td>
-                            <td>Modifying OS firewall rules in production requires root/sudo elevation.</td>
-                            <td>Dry-run validation + least-privilege service account scoping.</td>
+                            <td><strong>3. Kernel Privilege Elevation</strong></td>
+                            <td>Applying firewall rules to kernel tables in production requires <code>root</code>/<code>sudo</code>.</td>
+                            <td>Synthesizes auditable dry-run commands rather than running an unconstrained root daemon.</td>
                         </tr>
                     </table>
                 `,
                 script: `
                     <div class="cue-box">
-                        [VISUAL CUE]: In Browser dashboard, click 'Preset 4: DNS Allowlist Guard', then click 'Autonomous Containment'.
+                        [VISUAL CUE]: In the Web Dashboard, click "Preset 4: DNS Allowlist Guard" and click "Autonomous Containment".
                         <span class="timing-tag">8:30 – 10:30</span>
                     </div>
                     <div class="spoken-text">
-                        "Next, per the rubric, we must demonstrate the limitations of our application:
+                        "Next, let's demonstrate the system's limitations as required by the rubric."
                     </div>
                     <div class="spoken-text">
-                        <strong>Limitation 1: Risk of Unverified Network Disruption (Self-Denial-of-Service).</strong>
-                        In autonomous EDR systems, blocking IPs without allowlists can knock critical services offline.
-                        In <strong>Preset 4</strong>, when querying Google DNS at 8.8.8.8, our safety guardrail successfully prevents blocking, identifying it as mission-critical infrastructure.
+                        "<strong>Limitation 1: Self-Denial-of-Service from Automated Network Blocking.</strong>
+                        If an autonomous defense tool blindly blocks IPs, it can sever DNS or CDN connectivity. In <strong>Preset 4</strong>, querying 8.8.8.8 triggers our safety guardrail, keeping traffic permitted without disruption."
                     </div>
                     <div class="spoken-text">
-                        <strong>Limitation 2: External API Rate Limits & Zero-Day Latency.</strong>
-                        Threat APIs enforce quotas on standard tiers, and novel zero-day attacks lack signatures during initial disclosure windows.
+                        "<strong>Limitation 2: External API Rate Limits and Zero-Day Signature Latency.</strong>
+                        Free threat APIs impose rate limits, and novel vulnerabilities lack community IOCs during initial disclosure—requiring fallback telemetry and log forensics."
                     </div>
                     <div class="spoken-text">
-                        <strong>Limitation 3: Operating System Kernel Elevation.</strong>
-                        Applying firewall rules to the kernel requires root or sudo privileges, necessitating tightly scoped daemon credentials in production."
+                        "<strong>Limitation 3: Kernel Privilege Elevation and Prompt Injection Risk.</strong>
+                        Executing live OS firewall changes requires sudo privileges, which would be dangerous if an alert contained prompt injection—so we sanitize untrusted directives and emit auditable containment commands."
                     </div>
                 `
             },
             {
-                title: "Code Quality, Standards & Security Engineering",
-                subtitle: "Full PEP 257 Docstrings, Full Typing & Zero Hardcoded Secrets",
-                rubric: "Rubric 6: Code Quality Standards",
-                timing: "10:30 – 12:00",
+                title: "Code Quality &amp; Security Engineering Standards",
+                subtitle: "Zero Hard-Coded Keys, PEP 257 Docstrings, Typing &amp; Tests",
+                rubric: "Rubric 6: Code Quality Verified",
                 body: `
                     <div class="grid-2">
                         <div class="feature-card">
                             <h4>🔒 Zero Hard-Coded Keys</h4>
-                            <p>All external API credentials (AbuseIPDB, VirusTotal, Shodan) are dynamically loaded from <code>.env</code> using <code>python-dotenv</code>. An <code>.env.example</code> template is provided in the repository.</p>
+                            <p>All LLM and threat feed secrets (<code>GOOGLE_API_KEY</code>, <code>ABUSEIPDB_API_KEY</code>, <code>VIRUSTOTAL_API_KEY</code>) load dynamically via <code>python-dotenv</code>. <code>final/.env.example</code> is provided and <code>.env</code> is strictly gitignored.</p>
                         </div>
                         <div class="feature-card">
-                            <h4>📋 PEP 257 & Modular Typing</h4>
-                            <p>100% of modules, classes, and functions include comprehensive PEP 257 docstrings and complete Python type annotations (<code>typing</code>).</p>
+                            <h4>📋 Clean, Modular, Documented</h4>
+                            <p>Zero unused imports or dead variables, strict input validation on IPs/CVEs/hashes, full PEP 257 docstrings, and complete Python type annotations.</p>
                         </div>
                         <div class="feature-card">
-                            <h4>✅ Automated Test Suite</h4>
-                            <p><code>final/test_final.py</code> executes 10 unit and integration tests verifying all MCP tools, async client dispatch, and guardrails in 0.38 seconds.</p>
+                            <h4>✅ Comprehensive Test Coverage</h4>
+                            <p><code>final/mcp_server.py --test</code> (10/10 server checks) and <code>final/test_final.py</code> (unit, real MCP JSON-RPC, FastAPI endpoints, guardrails) pass 100%.</p>
                         </div>
                         <div class="feature-card">
-                            <h4>📜 NIST Incident Compliance</h4>
-                            <p>Synthesizes formal NIST SP 800-61 Rev. 2 incident documentation covering Preparation, Detection, Containment, and Lessons Learned.</p>
+                            <h4>🛡️ XSS &amp; Injection Hardening</h4>
+                            <p>Dashboard DOM rendering escapes all untrusted IOCs via <code>escapeHtml()</code>, and backend sanitizes Unicode NFKC + zero-width token smuggling.</p>
                         </div>
                     </div>
                 `,
                 script: `
                     <div class="cue-box">
-                        [VISUAL CUE]: Show VSCode editor displaying final/.env.example and docstrings in final/app.py.
+                        [VISUAL CUE]: Show final/.env.example and docstrings/type hints in final/app.py and final/mcp_server.py in VSCode, then run 'python final/test_final.py'.
                         <span class="timing-tag">10:30 – 12:00</span>
                     </div>
                     <div class="spoken-text">
-                        "Regarding code quality standards:
+                        "Reviewing code quality: our codebase contains zero unused imports or dead variables, uses full PEP 257 docstrings and Python type annotations, and enforces strict validation on IPs, file hashes, and CVE identifiers."
                     </div>
                     <div class="spoken-text">
-                        • <strong>Zero Hardcoded Keys:</strong> In strict compliance with the rubric, no API keys or credentials exist within the source code. All configuration is loaded from environment variables using <strong>python-dotenv</strong> with an <strong>.env.example</strong> template provided.
+                        "Importantly, there are <strong>zero hard-coded API keys</strong> anywhere in source control. All optional LLM and threat API keys are loaded dynamically from environment variables, with <strong>final/.env.example</strong> documented and <strong>.env</strong> excluded in <strong>.gitignore</strong>."
                     </div>
                     <div class="spoken-text">
-                        • <strong>PEP 257 & Python Typing:</strong> Every module, class, and tool function is fully typed and documented with formal docstrings.
-                    </div>
-                    <div class="spoken-text">
-                        • <strong>100% Test Pass Rate:</strong> Our automated verification suite in <strong>final/test_final.py</strong> executes 10 comprehensive checkpoints in under 0.4 seconds, validating tool schemas, MCP connections, and safety guardrails."
+                        "Running <strong>python final/test_final.py</strong> verifies every MCP tool, live stdio JSON-RPC session, skill manifest, prompt-injection sanitizer, and FastAPI endpoint with a 100% pass rate."
                     </div>
                 `
             },
             {
                 title: "Source Code Walkthrough via Git Commits",
-                subtitle: "Explaining Incremental Implementation on GitHub",
+                subtitle: "Incremental Implementation History on GitHub",
                 rubric: "Rubric 7: Walkthrough via Git Commits",
-                timing: "12:00 – 14:00",
                 body: `
-                    <table class="slide-table">
-                        <tr>
-                            <th>Commit Hash</th>
-                            <th>Semantic Commit Message</th>
-                            <th>Components Explained</th>
-                        </tr>
-                        <tr>
-                            <td><code>9db5daa</code></td>
-                            <td>initial commit for final</td>
-                            <td>Initialized directory structure, app.py, and screencast_url.txt per Codelabs.</td>
-                        </tr>
-                        <tr>
-                            <td><code>3e815b4</code></td>
-                            <td>feat(final): implement custom FastMCP threat intelligence & defense server</td>
-                            <td>Added 9 MCP tools, telemetry fallbacks, and standalone diagnostic test suite.</td>
-                        </tr>
-                        <tr>
-                            <td><code>748a75f</code></td>
-                            <td>feat(final): implement agentic orchestrator, async MCP client, and test suite</td>
-                            <td>Built async stdio MCP client, ReAct skills, FastAPI dashboard, and test_final.py.</td>
-                        </tr>
-                        <tr>
-                            <td><code>4fce636</code></td>
-                            <td>docs(final): compile official Project Word and PDF submission reports</td>
-                            <td>Compiled 5-page publication-grade PDF and Word submission reports with screenshots.</td>
-                        </tr>
+                    <div style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 6px;">
+                        Repository: <code>https://github.com/dtorres12025/gensec-Torres-Z23875984/commits/main</code>
+                    </div>
+                    <table class="slide-table" id="commitsTable">
+                        <thead>
+                            <tr><th>Commit</th><th>Commit Message</th><th>Date</th></tr>
+                        </thead>
+                        <tbody id="commitsBody"></tbody>
                     </table>
                 `,
                 script: `
                     <div class="cue-box">
-                        [VISUAL CUE]: Switch browser to your GitHub commits URL: https://github.com/dtorres12025/gensec-Torres-Z23875984/commits/main
+                        [VISUAL CUE]: Open GitHub commits page in Chrome and step through each commit's diff from oldest to newest.
                         <span class="timing-tag">12:00 – 14:00</span>
                     </div>
                     <div class="spoken-text">
-                        "Finally, walking through our source code via our incremental git commits on GitHub:
+                        "Finally, let's walk through our source code via our incremental git commit history on GitHub:"
                     </div>
                     <div class="spoken-text">
-                        • <strong>Commit 1 (9db5daa):</strong> 'initial commit for final' created our directory structure and placeholder files following Codelabs Step 1.
-                        <br>• <strong>Commit 2 (3e815b4):</strong> Engineered the FastMCP server with our 9 threat intelligence and active containment tools.
-                        <br>• <strong>Commit 3 (748a75f):</strong> Implemented the asynchronous stdio MCP client, ReAct reasoning agent, dark-mode web dashboard, and test suite.
-                        <br>• <strong>Commit 4 (4fce636):</strong> Compiled our official 5-page PDF submission document with embedded prompt screenshots."
+                        "• <strong>Commit 1 (initial commit for final):</strong> Created the <strong>final/</strong> directory with <strong>app.py</strong> and <strong>screencast_url.txt</strong> per Codelabs.<br>
+                        • <strong>Commit 2:</strong> Implemented <strong>final/mcp_server.py</strong> with our 9 custom threat intelligence and defensive remediation tools, resources, and prompts.<br>
+                        • <strong>Commit 3:</strong> Built the agentic orchestrator in <strong>final/app.py</strong>, async MCP client, CLI benchmark, and <strong>test_final.py</strong>.<br>
+                        • <strong>Commit 4:</strong> Generated prompt screenshots and compiled the Word and PDF submission reports.<br>
+                        • <strong>Commits 5 &amp; 6:</strong> Added this interactive presentation teleprompter, upgraded MCP calls to live stdio JSON-RPC with live Shodan InternetDB &amp; EPSS feeds, added <strong>SKILL.md</strong> manifests, and finalized all verification tests."
                     </div>
                 `
             },
             {
-                title: "Conclusion & Submission Deliverables Summary",
-                subtitle: "Summary of Course Accomplishments & Canvas Submission",
-                rubric: "Rubric 8: Instructions Followed & Submission PDF",
-                timing: "14:00 – 15:00",
+                title: "Conclusion &amp; Canvas Deliverables",
+                subtitle: "All Requirements Satisfied &amp; Verified",
+                rubric: "Rubric 8: Instructions Followed &amp; PDF Submitted",
                 body: `
                     <div class="feature-card" style="margin-bottom: 16px;">
-                        <h4>✅ Canvas Submission Artifacts</h4>
-                        <p>• <strong>Submission Document:</strong> <code>project-Z23875984.pdf</code> uploaded to Canvas.<br>
-                           • <strong>GitHub Repository:</strong> <code>https://github.com/dtorres12025/gensec-Torres-Z23875984</code><br>
-                           • <strong>YouTube Screencast:</strong> Unlisted link placed in Word/PDF and <code>screencast_url.txt</code>.
+                        <h4>✅ Verified Submission Checklist</h4>
+                        <p>• <strong>GitHub Repository:</strong> <code>https://github.com/dtorres12025/gensec-Torres-Z23875984</code> (All code in <code>final/</code>)<br>
+                           • <strong>Screencast URL:</strong> Added to <code>final/screencast_url.txt</code> and Project Word/PDF report<br>
+                           • <strong>Canvas Upload:</strong> <code>project-Z23875984.pdf</code> with readable prompt &amp; agent reply screenshots<br>
+                           • <strong>Rubric Sequence:</strong> Webcam -> Checkout -> Capabilities -> Limitations -> Added Functionality -> Code Quality -> Git Commits
                         </p>
                     </div>
-                    <div style="text-align: center; margin-top: 25px;">
-                        <h3 style="color: var(--accent-green); font-size: 1.4rem;">Thank you, Professor Cardei!</h3>
+                    <div style="text-align: center; margin-top: 22px;">
+                        <h3 style="color: var(--accent-green); font-size: 1.45rem;">Thank you, Professor Cardei!</h3>
                         <p style="color: #94a3b8; margin-top: 6px;">Daniel Torres | FAU ID: Z23875984 | COT 5930 - Fall 2026</p>
                     </div>
                 `,
                 script: `
                     <div class="cue-box">
-                        [VISUAL CUE]: Return to webcam view + Slide 8.
+                        [VISUAL CUE]: Return to webcam view on Slide 8, then click Stop Recording after closing remarks.
                         <span class="timing-tag">14:00 – 15:00</span>
                     </div>
                     <div class="spoken-text">
-                        "In conclusion, GenSec-XDR successfully demonstrates a complete agentic defensive architecture utilizing custom MCP clients, an MCP server, and defensive skills not found in prior lab exercises.
+                        "In conclusion, GenSec-XDR demonstrates a complete, end-to-end generative AI security engineering system integrating custom MCP clients, a FastMCP server, modular security skills, live OSINT feeds, and automated active containment."
                     </div>
                     <div class="spoken-text">
-                        Our official PDF report, clean code repository, and screencast recording are fully submitted to Canvas before the deadline.
+                        "All source code is pushed to GitHub, the screencast link is recorded in <strong>final/screencast_url.txt</strong> and our report, and the verified PDF is uploaded to Canvas."
                     </div>
                     <div class="spoken-text">
-                        Thank you very much for your instruction and guidance throughout this semester!"
+                        "Thank you very much for watching and for a great semester in COT 5930!"
                     </div>
                 `
             }
         ];
 
         let currentSlide = 0;
-        let fontSize = 1.25;
+        let fontSize = 1.2;
+        let timerSeconds = 0;
+        let timerInterval = null;
+
+        function buildPills() {
+            const pills = document.getElementById('slidePills');
+            pills.innerHTML = SLIDES.map((_, idx) =>
+                `<button class="pill-btn ${idx === currentSlide ? 'active' : ''}" onclick="goToSlide(${idx})">${idx + 1}</button>`
+            ).join('');
+        }
+
+        function renderCommitsTable() {
+            const tbody = document.getElementById('commitsBody');
+            if (!tbody) return;
+            tbody.innerHTML = LIVE_COMMITS.slice(0, 7).map(c =>
+                `<tr><td><code>${escapeHtml(c.hash)}</code></td><td>${escapeHtml(c.message)}</td><td>${escapeHtml(c.date)}</td></tr>`
+            ).join('');
+        }
+
+        async function loadLiveCommits() {
+            try {
+                const res = await fetch('/api/commits');
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data.commits) && data.commits.length > 0) {
+                        LIVE_COMMITS = data.commits;
+                        renderCommitsTable();
+                    }
+                }
+            } catch (_) {
+                // Static file mode keeps curated fallback list
+            }
+        }
 
         function renderSlide() {
             const slide = SLIDES[currentSlide];
-            document.getElementById('slideTitle').innerText = slide.title;
-            document.getElementById('slideSubtitle').innerText = slide.subtitle;
-            document.getElementById('rubricPill').innerText = slide.rubric;
+            document.getElementById('slideTitle').innerHTML = slide.title;
+            document.getElementById('slideSubtitle').innerHTML = slide.subtitle;
+            document.getElementById('rubricPill').innerHTML = slide.rubric;
             document.getElementById('slideBody').innerHTML = slide.body;
             document.getElementById('teleprompterBody').innerHTML = slide.script;
             document.getElementById('slideIndicator').innerText = `Slide ${currentSlide + 1} of ${SLIDES.length}`;
+            document.getElementById('progressFill').style.width = `${((currentSlide + 1) / SLIDES.length) * 100}%`;
             document.getElementById('teleprompterBody').scrollTop = 0;
             document.getElementById('slideContainer').scrollTop = 0;
+            buildPills();
+            renderCommitsTable();
+        }
+
+        function goToSlide(idx) {
+            currentSlide = idx;
+            renderSlide();
         }
 
         function nextSlide() {
@@ -755,25 +809,55 @@ python final/app.py --test
             document.getElementById('teleprompterBody').style.fontSize = fontSize + 'rem';
         }
 
+        function updateTimerUI() {
+            const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+            const secs = String(timerSeconds % 60).padStart(2, '0');
+            const el = document.getElementById('timerDisplay');
+            el.innerText = `${mins}:${secs} / 15:00`;
+            el.style.color = timerSeconds >= 840 ? 'var(--accent-red)' : (timerSeconds >= 720 ? 'var(--accent-amber)' : 'var(--accent-green)');
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timerToggleBtn');
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                btn.innerText = '▶ Start';
+            } else {
+                timerInterval = setInterval(() => {
+                    timerSeconds++;
+                    updateTimerUI();
+                }, 1000);
+                btn.innerText = '⏸ Pause';
+            }
+        }
+
+        function resetTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                document.getElementById('timerToggleBtn').innerText = '▶ Start';
+            }
+            timerSeconds = 0;
+            updateTimerUI();
+        }
+
         function toggleLayout() {
-            const container = document.getElementById('workspaceContainer');
             const tele = document.getElementById('teleprompterContainer');
             const slide = document.getElementById('slideContainer');
-
             if (tele.style.display === 'none') {
                 tele.style.display = 'flex';
-                slide.style.flex = '1.3';
+                slide.style.flex = '1.25';
             } else if (slide.style.display === 'none') {
                 slide.style.display = 'flex';
                 tele.style.flex = '1';
-                slide.style.flex = '1.3';
+                slide.style.flex = '1.25';
             } else {
                 tele.style.display = 'none';
                 slide.style.flex = '1';
             }
         }
 
-        // Keyboard arrow navigation
         window.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowRight' || e.key === ' ') {
                 e.preventDefault();
@@ -784,8 +868,10 @@ python final/app.py --test
             }
         });
 
-        // Initial load
-        window.onload = renderSlide;
+        window.onload = () => {
+            renderSlide();
+            loadLiveCommits();
+        };
     </script>
 </body>
 </html>

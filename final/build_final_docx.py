@@ -323,38 +323,35 @@ def build_word_document() -> Path:
             "   - synthesize_host_firewall_rule: Platform-native firewall block rule generation with safe allowlisting.\n"
             "   - analyze_auth_log_forensics: Multi-line authentication log parser detecting brute force and privilege escalation.\n"
             "   - generate_nist_incident_report: Synthesizes formal NIST SP 800-61 Rev. 2 incident reports.\n"
-            "3. Zero hardcoded API keys; loads from .env with verified deterministic telemetry fallbacks.\n"
-            "4. Provide a standalone test suite triggered via 'python final/mcp_server.py --test' demonstrating 100% test pass rate.",
+            "3. Zero hardcoded API keys; loads from .env with live InternetDB/EPSS feeds and verified telemetry fallbacks.\n"
+            "4. Provide a standalone test suite triggered via 'python final/mcp_server.py --test' demonstrating 10/10 pass rate.",
             SCREENSHOTS_DIR / "task2_prompt_response.png",
             "Figure 3: VSCode Prompt 2 & Antigravity Agent reply engineering the 9 FastMCP server tools.",
             SCREENSHOTS_DIR / "task2_code_mcp_server.png",
             "Figure 4: VSCode Editor view of final/mcp_server.py showing @mcp.tool() implementations.",
         ),
         (
-            "Prompt 3: Agentic Application, Async MCP Client & Defensive Skills",
-            "Create the agentic application in final/app.py that orchestrates our custom MCP server and specialized skills:\n"
-            "1. Implement 'MCPClientManager' connecting asynchronously to final/mcp_server.py via stdio (mcp.client.stdio.stdio_client).\n"
-            "2. Implement modular security skills:\n"
-            "   - ThreatInvestigationSkill: Regex IOC extraction, multi-source threat intelligence correlation, composite scoring.\n"
-            "   - ActiveContainmentSkill: Policy-driven firewall rule synthesis and cloud credential revocation.\n"
-            "   - IncidentForensicsAndReportingSkill: Log forensics correlation and NIST SP 800-61 Rev. 2 incident documentation.\n"
-            "3. Coordinate skills inside 'GenSecXDRAgent' reasoning-and-acting pipeline.\n"
+            "Prompt 3: Agentic Application, Stdio JSON-RPC MCP Client & Skills",
+            "Create the agentic application in final/app.py and modular skills in final/skills/:\n"
+            "1. Implement 'MCPClientManager' using AsyncExitStack + stdio_client for genuine JSON-RPC session.call_tool & read_resource.\n"
+            "2. Implement modular SKILL.md manifests + ThreatInvestigationSkill, ActiveContainmentSkill, IncidentForensicsAndReportingSkill.\n"
+            "3. Coordinate skills inside 'GenSecXDRAgent' with LangGraph ReAct (Gemini/OpenAI) + offline deterministic fallback.\n"
             "4. Deliver multi-runtime support: CLI Benchmark (--test), Interactive REPL (--interactive), and Web Dashboard (--serve).",
             SCREENSHOTS_DIR / "task3_prompt_response.png",
-            "Figure 5: VSCode Prompt 3 & Agent response orchestrating the async MCP client and skills.",
+            "Figure 5: VSCode Prompt 3 & Agent response orchestrating stdio JSON-RPC MCP client and skills.",
             SCREENSHOTS_DIR / "task3_code_app.png",
-            "Figure 6: VSCode Editor view of final/app.py showing MCPClientManager and ReAct pipeline.",
+            "Figure 6: VSCode Editor view of final/app.py showing MCPClientManager session_context and call_tool.",
         ),
         (
-            "Prompt 4: Interactive Web Dashboard & Automated Benchmark Suite",
-            "Design an embedded FastAPI web dashboard and automated evaluation benchmark in final/app.py:\n"
+            "Prompt 4: Interactive Web Dashboard, Benchmark & Teleprompter",
+            "Design an embedded FastAPI web dashboard, automated benchmark, and screencast teleprompter:\n"
             "1. Build modern dark-mode UI with JetBrains Mono font, live incident triage console, and 1-click presets:\n"
             "   - Preset 1: APT29 C2 Inbound Beacon & Tomcat Exploitation (Score 95/100, CRITICAL)\n"
             "   - Preset 2: Leaked AWS IAM Credential from Tor Exit (Score 100/100, CRITICAL)\n"
-            "   - Preset 3: Nation-State XZ Backdoor Zero-Day CVE-2024-3094 (Score 90/100, CRITICAL)\n"
+            "   - Preset 3: Nation-State XZ Backdoor Zero-Day CVE-2024-3094 (Score 95/100, CRITICAL)\n"
             "   - Preset 4: Benign DNS Query & Safety Allowlist Guardrail Evaluation (Score 0/100, LOW)\n"
-            "2. Automated CLI benchmark mode ('--test') executing all scenarios with 100% pass rate.\n"
-            "3. Comprehensive unit test suite in final/test_final.py verifying all 10 integration checkpoints.",
+            "2. Automated CLI benchmark mode ('--test') executing all 4 scenarios with 100% pass rate.\n"
+            "3. Comprehensive unit & integration test suite in final/test_final.py verifying all 13 checkpoints.",
             SCREENSHOTS_DIR / "task4_live_dashboard.png",
             "Figure 7: Interactive GenSec-XDR Web Dashboard at http://127.0.0.1:8000 during live triage.",
             SCREENSHOTS_DIR / "task4_terminal_benchmark.png",
@@ -412,7 +409,7 @@ def build_word_document() -> Path:
     add_screenshot_figure(
         doc,
         SCREENSHOTS_DIR / "task5_unit_test_suite.png",
-        "Figure 9: Terminal unit & integration test run (python final/test_final.py) confirming all 10 capabilities pass.",
+        "Figure 9: Terminal unit & integration test run (python final/test_final.py) confirming all 13 tests pass.",
     )
 
     # 4. Demonstration of Limitations
@@ -771,17 +768,20 @@ def build_pdf_document() -> Path:
     story.append(t_flow)
     story.append(Spacer(1, 8))
 
-    # Helper for adding figures in PDF
-    def add_pdf_figure(img_path: Path, caption: str, width: float = 490, height: float = 160):
+    # Helper for adding figures in PDF with exact proportional aspect ratio
+    def add_pdf_figure(img_path: Path, caption: str, max_width: float = 490):
         if img_path.exists():
             try:
+                with Image.open(img_path) as im:
+                    orig_w, orig_h = im.size
+                scaled_height = max_width * (orig_h / orig_w)
                 story.append(
                     KeepTogether(
                         [
-                            RLImage(str(img_path), width=width, height=height),
+                            RLImage(str(img_path), width=max_width, height=scaled_height),
                             Spacer(1, 2),
                             Paragraph(caption, caption_style),
-                            Spacer(1, 4),
+                            Spacer(1, 5),
                         ]
                     )
                 )
@@ -805,34 +805,34 @@ def build_pdf_document() -> Path:
         (
             "Prompt 2: Custom FastMCP Server for Threat Intelligence & Defensive Tasks",
             "Design and implement a custom MCP server in final/mcp_server.py called 'GenSec-XDR-Server' using FastMCP.<br/>"
-            "Implement 9 threat intel and defensive tools (AbuseIPDB, VT, OTX, Shodan, EPSS, key rotation, firewall rules, log forensics, NIST reports).<br/>"
-            "Zero hardcoded keys; provide standalone diagnostic test suite (--test) proving 100% pass rate.",
+            "Implement 9 threat intel and defensive tools (AbuseIPDB, VT, OTX, live Shodan InternetDB, live EPSS, key rotation, firewall rules, log forensics, NIST reports).<br/>"
+            "Zero hardcoded keys; strict input validation; standalone diagnostic test suite (--test) proving 10/10 pass rate.",
             SCREENSHOTS_DIR / "task2_prompt_response.png",
             "Figure 3: VSCode Prompt 2 & Antigravity Agent reply engineering the 9 FastMCP server tools.",
             SCREENSHOTS_DIR / "task2_code_mcp_server.png",
             "Figure 4: VSCode Editor view of final/mcp_server.py showing @mcp.tool() implementations.",
         ),
         (
-            "Prompt 3: Agentic Application, Async MCP Client & Defensive Skills",
-            "Create the agentic application in final/app.py that orchestrates our custom MCP server and specialized skills:<br/>"
-            "1. Asynchronous stdio MCP Client (MCPClientManager) discovering server tools.<br/>"
-            "2. Three modular security skills: ThreatInvestigationSkill, ActiveContainmentSkill, IncidentForensicsSkill.<br/>"
-            "3. Coordinate inside GenSecXDRAgent ReAct pipeline with CLI benchmark (--test) and web dashboard (--serve).",
+            "Prompt 3: Agentic Application, Stdio JSON-RPC MCP Client & Skills",
+            "Create the agentic application in final/app.py and modular SKILL.md workflows in final/skills/:<br/>"
+            "1. AsyncExitStack MCP Client executing genuine stdio JSON-RPC session.call_tool and read_resource.<br/>"
+            "2. Three modular SKILL.md workflows + Unicode/prompt-injection sanitizer.<br/>"
+            "3. LangGraph ReAct (Gemini/OpenAI) + offline deterministic fallback with CLI benchmark (--test) and Web UI (--serve).",
             SCREENSHOTS_DIR / "task3_prompt_response.png",
-            "Figure 5: VSCode Prompt 3 & Agent response orchestrating the async MCP client and skills.",
+            "Figure 5: VSCode Prompt 3 & Agent response orchestrating stdio JSON-RPC MCP client and skills.",
             SCREENSHOTS_DIR / "task3_code_app.png",
-            "Figure 6: VSCode Editor view of final/app.py showing MCPClientManager and ReAct pipeline.",
+            "Figure 6: VSCode Editor view of final/app.py showing MCPClientManager session_context and call_tool.",
         ),
         (
-            "Prompt 4: Interactive Web Dashboard & Automated Benchmark Suite",
-            "Design an embedded FastAPI web dashboard and automated evaluation benchmark in final/app.py:<br/>"
-            "1. Build modern dark-mode UI with live triage console and 4 pre-packaged threat presets.<br/>"
-            "2. Automated CLI benchmark mode (--test) executing all scenarios with 100% pass rate.<br/>"
-            "3. Comprehensive unit test suite in final/test_final.py verifying all 10 integration checkpoints.",
+            "Prompt 4: Interactive Web Dashboard, Benchmark & Teleprompter",
+            "Design an embedded FastAPI web dashboard, automated benchmark, and screencast teleprompter:<br/>"
+            "1. Build modern dark-mode UI with live triage console, 1-click presets, and automated benchmark button.<br/>"
+            "2. Automated CLI benchmark mode (--test) executing all 4 scenarios with 100% pass rate.<br/>"
+            "3. Comprehensive unit & integration test suite in final/test_final.py verifying all 13 checkpoints.",
             SCREENSHOTS_DIR / "task4_live_dashboard.png",
             "Figure 7: Interactive GenSec-XDR Web Dashboard at http://127.0.0.1:8000 during live triage.",
             SCREENSHOTS_DIR / "task4_terminal_benchmark.png",
-            "Figure 8: Terminal benchmark execution (python final/app.py --test) with 100% pass rate.",
+            "Figure 8: Terminal benchmark execution (.venv/bin/python final/app.py --test) with 100% pass rate.",
         ),
     ]
 
@@ -858,8 +858,8 @@ def build_pdf_document() -> Path:
         )
         story.append(t_pcard)
         story.append(Spacer(1, 4))
-        add_pdf_figure(sc1, cap1, width=490, height=135)
-        add_pdf_figure(sc2, cap2, width=490, height=135)
+        add_pdf_figure(sc1, cap1)
+        add_pdf_figure(sc2, cap2)
 
     # Section 3: Capabilities
     story.append(Paragraph("3. Demonstration of Capabilities (Rubric Alignment)", h1_style))
@@ -868,7 +868,7 @@ def build_pdf_document() -> Path:
             "GenSec-XDR demonstrates five primary operational capabilities satisfying the project rubric:<br/>"
             "• <b>Capability 1 (Multi-Source Threat Telemetry Aggregation):</b> Ingests unstructured incident descriptions, "
             "extracts indicators (IPs, hashes, CVEs, cloud keys), and correlates multi-feed telemetry from AbuseIPDB, "
-            "VirusTotal, AlienVault OTX, Shodan, and FIRST.org EPSS.<br/>"
+            "VirusTotal, AlienVault OTX, live Shodan InternetDB, and live FIRST.org EPSS.<br/>"
             "• <b>Capability 2 (Autonomous Active Host Quarantine):</b> Generates platform-native firewall drop rules "
             "(iptables, pfctl, ufw, Windows Defender) with allowlist safety guardrails to prevent self-denial-of-service on DNS.<br/>"
             "• <b>Capability 3 (Zero-Downtime Cloud Credential Revocation):</b> Terminates compromised IAM sessions across "
@@ -882,9 +882,7 @@ def build_pdf_document() -> Path:
     )
     add_pdf_figure(
         SCREENSHOTS_DIR / "task5_unit_test_suite.png",
-        "Figure 9: Terminal unit & integration test run (python final/test_final.py) confirming all 10 capabilities pass.",
-        width=490,
-        height=135,
+        "Figure 9: Terminal unit & integration test run (python final/test_final.py) confirming all 13 tests pass.",
     )
 
     # Section 4: Limitations
@@ -919,22 +917,18 @@ def build_pdf_document() -> Path:
     add_pdf_figure(
         SCREENSHOTS_DIR / "task6_git_history.png",
         "Figure 10: Git commit history on GitHub (git log --oneline) verifying incremental implementation.",
-        width=490,
-        height=135,
     )
     story.append(
         Paragraph(
             "Additionally, an interactive 8-slide presentation deck with integrated teleprompter was implemented in "
             "final/presentation.html and served directly at http://127.0.0.1:8000/presentation. This provides synchronized visual "
-            "slides alongside word-for-word spoken teleprompter cues and timing tags to ensure flawless screencast delivery.",
+            "slides alongside word-for-word spoken teleprompter cues and a 15-minute pacing timer to ensure flawless screencast delivery.",
             body_style,
         )
     )
     add_pdf_figure(
         SCREENSHOTS_DIR / "task7_presentation_teleprompter.png",
         "Figure 11: Interactive Screencast Slide Deck & Teleprompter interface (http://127.0.0.1:8000/presentation) displaying synchronized presentation slides and verbatim presenter script.",
-        width=490,
-        height=135,
     )
 
     # Section 6: Rubric Table

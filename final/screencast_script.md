@@ -1,7 +1,7 @@
-# GenSec-XDR: Screencast Presentation Script (10-15 Minutes)
+# GenSec-XDR: Screencast Presentation Script (10–15 Minutes)
 
 **Course:** FAU COT 5930 - Security Engineering Systems with Generative AI  
-**Assignment:** Term Project (GenSec-XDR: Threat Intelligence & Automated Defense)  
+**Assignment:** Term Project (`GenSec-XDR: Autonomous Threat Intelligence & Automated Defense`)  
 **Student:** Daniel Torres | **FAU ID:** Z23875984  
 **Instructor:** Dr. Ionut Cardei  
 **Repository:** https://github.com/dtorres12025/gensec-Torres-Z23875984  
@@ -9,116 +9,107 @@
 ---
 
 ## 🎬 Recording Setup & Preparation
-- **Webcam:** Turn on webcam immediately and keep face visible throughout the presentation (Rubric Requirement).
-- **Display Setup:** Split screen — Terminal on Left, Web Browser on Right (`http://127.0.0.1:8000`).
+- **Webcam:** Turn on your webcam initially and keep your face visible in the corner throughout (Rubric Requirement).
+- **Interactive Teleprompter:** Launch the app and open **`http://127.0.0.1:8000/presentation`** (or open `final/presentation.html` directly) so you can advance slides with `→` / Spacebar and read the verbatim script with live 15-minute pacing timer.
 - **Browser Tabs Open:**
-  1. GitHub Repository commits page: `https://github.com/dtorres12025/gensec-Torres-Z23875984/commits/main`
-  2. Local Web Dashboard: `http://127.0.0.1:8000`
+  1. `http://127.0.0.1:8000/presentation` (Slide Deck + Teleprompter)
+  2. `http://127.0.0.1:8000` (GenSec-XDR SecOps Web Dashboard)
+  3. `https://github.com/dtorres12025/gensec-Torres-Z23875984/commits/main` (GitHub Commit Walkthrough)
 
 ---
 
-## ⏱️ Sequential Presentation Walkthrough
+## ⏱️ Sequential Presentation Walkthrough (Matches Rubric Order)
 
-### Step 1: Self-Introduction & Webcam Verification [0:00 – 1:00]
-**Show:** Webcam full screen or PIP corner + Title slide.  
-**Spoken Dialogue:**
+### Slide 1: Self-Introduction & Webcam Verification [0:00 – 1:15]
+**Visual Cue:** Webcam ON in corner + Slide 1. Click **▶ Start** on the teleprompter timer.  
+**Spoken Script:**
 > "Hello Professor Cardei and teaching team. My name is **Daniel Torres**, FAU ID **Z23875984**.
-> This is my final term project presentation for **COT 5930: Security Engineering Systems with Generative AI**.
-> Today I will be demonstrating **GenSec-XDR**, an autonomous agentic system engineered with custom Model Context Protocol (MCP) clients, an MCP server, and specialized cybersecurity skills. The system performs multi-source threat intelligence aggregation, adversary attribution, automated active containment, zero-downtime cloud credential revocation, and NIST SP 800-61 Rev. 2 incident reporting."
+> This is my final term project demonstration for **COT 5930: Security Engineering Systems with Generative AI**.
+> Today I am presenting **GenSec-XDR**, an autonomous agentic threat intelligence and automated defense system engineered with custom **Model Context Protocol (MCP)** clients, a custom FastMCP server, modular **SKILL.md** workflows, and LangGraph ReAct reasoning.
+> The application performs multi-source threat intelligence enrichment, adversary attribution, automated host firewall containment, zero-downtime cloud credential revocation, authentication log forensics, and formal NIST SP 800-61 Rev. 2 reporting—capabilities not found in any earlier lab exercises."
 
 ---
 
-### Step 2: Code Checkout from GitHub Repository [1:00 – 2:30]
-**Show:** Terminal.  
-**Action:** Clone repository into a fresh directory and show the `final/` folder:
+### Slide 2: Code Checkout from GitHub Repository [1:15 – 2:30]
+**Visual Cue:** Switch to macOS Terminal and run a fresh clone & directory listing:
 ```bash
 git clone https://github.com/dtorres12025/gensec-Torres-Z23875984.git
 cd gensec-Torres-Z23875984
-git status
-ls -la final
+ls -la final/
 ```
-**Spoken Dialogue:**
-> "Here I am performing a clean checkout from my official course repository on GitHub: `https://github.com/dtorres12025/gensec-Torres-Z23875984`.
-> Inside the repository, we navigate to the `final/` directory, which contains:
-> - `app.py`: The agentic orchestrator, async MCP client, and FastAPI dashboard.
-> - `mcp_server.py`: The custom FastMCP server exposing 9 threat intelligence and defense tools.
-> - `screencast_url.txt`: The submission metadata link.
-> - `prompts.txt`: The complete prompt engineering audit trail.
-> - `README.md` and automated test suite."
+**Spoken Script:**
+> "First, following the sequential rubric order, I am demonstrating a clean source code checkout from my course repository on GitHub: `dtorres12025/gensec-Torres-Z23875984`.
+> Inside the `final/` directory created in our initial commit, we have:
+> - `mcp_server.py`: Our custom FastMCP server exposing 9 security tools, 2 resources, and 2 prompt templates.
+> - `app.py`: Our asynchronous stdio JSON-RPC MCP client, LangGraph ReAct coordinator, and FastAPI web dashboard.
+> - `skills/`: Three modular `SKILL.md` workflows loaded dynamically at runtime (`threat-triage`, `active-containment`, `incident-forensics`).
+> - `test_final.py`: Our comprehensive integration test suite verifying real MCP protocol round-trips."
 
 ---
 
-### Step 3: Application Demonstration — Capabilities [2:30 – 7:00]
-**Show:** Terminal on left running `python final/app.py --test`, Browser on right at `http://127.0.0.1:8000`.
+### Slide 3: Architecture & Custom MCP Functionality [2:30 – 4:30]
+**Visual Cue:** Show `final/mcp_server.py` and `final/skills/` in VSCode.  
+**Spoken Script:**
+> "Let's look at the custom MCP architecture not found in any lab exercises:
+> `final/mcp_server.py` exposes 9 tools. Notably, `query_shodan_host_exposure` queries the live Shodan InternetDB API with zero API key required, and `cve_epss_exploit_lookup` queries the live FIRST.org EPSS API in real time, with deterministic fallbacks for offline or RFC 5737 test networks.
+> On the client side in `final/app.py`, `MCPClientManager` manages an asynchronous `AsyncExitStack` over stdio JSON-RPC, executing genuine MCP `session.call_tool` calls across our three modular `SKILL.md` workflows—and integrating with LangGraph's `create_react_agent` and Google Gemini when an LLM API key is configured."
 
-**Action 1: CLI Benchmark Suite**
+---
+
+### Slide 4: Live Demonstration — System Capabilities [4:30 – 8:30]
+**Visual Cue:** Run CLI benchmark in Terminal, then switch to Browser at `http://127.0.0.1:8000`:
 ```bash
-python final/app.py --test
+.venv/bin/python final/app.py --test
 ```
-**Spoken Dialogue:**
-> "Let's first run our automated CLI benchmark suite.
-> Notice in Phase 1, our custom asynchronous MCP Client launches `final/mcp_server.py` over stdio and dynamically discovers 9 specialized MCP tools.
-> Next, the agent executes four standardized evaluation scenarios with a 100% pass rate:
-> 1. **Capability 1: Multi-Source Threat Intelligence Aggregation.**
->    The system extracts IOCs and queries AbuseIPDB for IP reputation, VirusTotal for binary hash analysis, AlienVault OTX for adversary campaign pulses, Shodan for exposed ports, and the FIRST.org EPSS model for exploit likelihood.
-> 2. **Capability 2: Automated Active Containment.**
->    Upon detecting C2 beaconing to 198.51.100.23, the agent automatically synthesizes a platform-native firewall block rule in `iptables` with safe allowlisting.
-> 3. **Capability 3: Zero-Downtime Cloud Credential Revocation.**
->    When compromised AWS key `AKIA_DEV_PROD_99881122` is detected, the agent invalidates active IAM sessions and cryptographically issues a rotated token.
-> 4. **Capability 4: Log Forensics & NIST SP 800-61 Rev. 2 Reporting.**
->    The agent analyzes raw authentication logs to extract SSH brute-force bursts and unauthorized sudo privilege escalation, generating a complete NIST incident report."
+Then on `http://127.0.0.1:8000`:
+1. Click **Preset 1: APT29 C2 Beacon** -> **⚡ Autonomous Containment**.
+2. Click **Preset 2: Leaked AWS Key** -> **⚡ Autonomous Containment**.
+3. Click **▶ Run Automated Benchmark**.
 
-**Action 2: Web Dashboard Live Triage**
-Switch to `http://127.0.0.1:8000`:
-1. Click **Preset 1 (APT29 C2 Beacon)** -> Click **Autonomous Containment**.
-   * Show Threat Score: **95/100 (CRITICAL)**.
-   * Show Attribution: **APT29 (Nobelium / Cozy Bear) / FIN7**.
-   * Show Generated Firewall Rule: `sudo iptables -I INPUT 1 -s 198.51.100.23 -j DROP`.
-2. Click **Preset 2 (Leaked AWS Key)** -> Click **Autonomous Containment**.
-   * Show Threat Score: **100/100 (CRITICAL)** from Tor Exit 185.220.101.5.
-   * Show Rotated Key ID and cryptographic SHA-256 fingerprint.
+**Spoken Script:**
+> "Now let's demonstrate the application's live capabilities.
+> First, in the terminal, running `python final/app.py --test` connects over `mcp-stdio-jsonrpc`, loads our three `SKILL.md` workflows, discovers all 9 MCP tools, and executes four end-to-end incident scenarios—including live EPSS scoring for CVE-2024-3094—with a 100% pass rate.
+> Switching to the live web dashboard at `http://127.0.0.1:8000`:
+> - On **Preset 1 (APT29 C2 Beacon)**, clicking Autonomous Containment triggers 8 MCP RPC calls, scores 95/100 CRITICAL, attributes APT29 and FIN7, synthesizes an `iptables` drop rule, parses the auth logs, and generates a NIST SP 800-61 Rev. 2 report.
+> - On **Preset 2 (Leaked AWS Key)**, the agent detects the Tor exit node, scores 100/100, and revokes and rotates the compromised AWS credential.
+> - Finally, clicking **Run Automated Benchmark** executes all 4 presets concurrently right in the UI."
 
 ---
 
-### Step 4: Application Demonstration — Limitations [7:00 – 9:00]
-**Show:** Web Dashboard and Terminal.  
-**Action:** Click **Preset 4 (DNS Allowlist Guard)** -> Click **Autonomous Containment**.  
-**Spoken Dialogue:**
-> "Now let's examine the system's limitations as required by the course rubric:
-> 1. **Limitation 1: Risk of Unverified Network Disruption (Self-Denial-of-Service).**
->    In automated EDR systems, blocking IPs without strict allowlists can sever connections to essential services. In Preset 4, when querying Google DNS at `8.8.8.8`, our safety guardrail successfully prevents blocking, recognizing it as critical infrastructure.
-> 2. **Limitation 2: External API Rate Limits & Feed Latency.**
->    Threat intelligence feeds like AbuseIPDB and VirusTotal enforce API request limits on standard tiers. Furthermore, novel zero-day attacks (such as the XZ backdoor CVE-2024-3094 during initial disclosure) lack community signatures, requiring heuristic behavioral correlation rather than signature lookups.
-> 3. **Limitation 3: Kernel Elevation in Production Environments.**
->    While synthesizing firewall rules is instantaneous, applying them to the operating system kernel requires administrative `root` or `sudo` privileges, which necessitates tight least-privilege scoping."
+### Slide 5: Live Demonstration — System Limitations [8:30 – 10:30]
+**Visual Cue:** In the Web Dashboard, click **Preset 4: DNS Allowlist Guard** -> **⚡ Autonomous Containment**.  
+**Spoken Script:**
+> "Next, let's demonstrate the system's limitations as required by the rubric.
+> **Limitation 1: Self-Denial-of-Service from Automated Network Blocking.** If an autonomous defense tool blindly blocks IPs, it can sever DNS or CDN connectivity. In Preset 4, querying `8.8.8.8` triggers our safety guardrail, keeping traffic permitted without disruption.
+> **Limitation 2: External API Rate Limits and Zero-Day Signature Latency.** Free threat APIs impose rate limits, and novel vulnerabilities lack community IOCs during initial disclosure—requiring fallback telemetry and log forensics.
+> **Limitation 3: Kernel Privilege Elevation and Prompt Injection Risk.** Executing live OS firewall changes requires `sudo` privileges, which would be dangerous if an alert contained prompt injection—so we sanitize untrusted directives and emit auditable containment commands."
 
 ---
 
-### Step 5: Code Quality & Architecture Walkthrough [9:00 – 12:00]
-**Show:** VS Code showing `final/mcp_server.py` and `final/app.py`.  
-**Spoken Dialogue:**
-> "Let's review the code quality:
-> - **Zero Hard-Coded Keys:** All credentials are dynamically loaded from environment variables (`.env`) via `python-dotenv`. An `.env.example` template is provided.
-> - **PEP 257 & Modular Standards:** Every function and class is fully typed using Python type hints (`typing`) and documented with comprehensive docstrings.
-> - **MCP Architecture Decoupling:** In `final/mcp_server.py`, tools are decorated using `@mcp.tool()` from FastMCP. In `final/app.py`, the `MCPClientManager` connects asynchronously via `mcp.client.stdio.stdio_client`, decoupling the agent intelligence from the underlying tool execution layer."
+### Slide 6: Code Quality & Security Engineering Standards [10:30 – 12:00]
+**Visual Cue:** Show `final/.env.example` and docstrings/typing in VSCode, then run `.venv/bin/python final/test_final.py`.  
+**Spoken Script:**
+> "Reviewing code quality: our codebase contains zero unused imports or dead variables, uses full PEP 257 docstrings and Python type annotations, and enforces strict validation on IPs, file hashes, and CVE identifiers.
+> Importantly, there are **zero hard-coded API keys** anywhere in source control. All optional LLM and threat API keys are loaded dynamically from environment variables, with `final/.env.example` documented and `.env` excluded in `.gitignore`.
+> Running `python final/test_final.py` verifies every MCP tool, live stdio JSON-RPC session, skill manifest, prompt-injection sanitizer, and FastAPI endpoint with a 100% pass rate."
 
 ---
 
-### Step 6: Git Commit Walkthrough on GitHub [12:00 – 14:30]
-**Show:** Chrome browser showing GitHub commit history at `https://github.com/dtorres12025/gensec-Torres-Z23875984/commits/main`.  
-**Spoken Dialogue:**
-> "Finally, let's walk through the incremental implementation via our git commit history on GitHub:
-> 1. **Commit 1 (`initial commit for final`):** Initialized directory structure with `final/app.py` and `final/screencast_url.txt` matching Codelabs instructions.
-> 2. **Commit 2 (`feat(final): implement custom FastMCP threat intelligence & incident containment server`):** Implemented the 9 MCP tools, telemetry cache, and FastMCP server.
-> 3. **Commit 3 (`feat(final): implement agentic orchestrator, async MCP client, and FastAPI dashboard`):** Built the async MCP client, ReAct reasoning agent, and dark-mode SecOps UI.
-> 4. **Commit 4 (`docs(final): add comprehensive screencast script, README, and prompt logs`):** Added the complete documentation, prompts audit trail, and presentation cue guide.
-> 5. **Commit 5 (`docs(final): generate official Project Word and PDF submission reports`):** Compiled the final project submission document with embedded prompt screenshots."
+### Slide 7: Source Code Walkthrough via Git Commits [12:00 – 14:00]
+**Visual Cue:** Open `https://github.com/dtorres12025/gensec-Torres-Z23875984/commits/main` in Chrome and walk through commits chronologically.  
+**Spoken Script:**
+> "Finally, let's walk through our source code via our incremental git commit history on GitHub:
+> - **Commit 1 (`initial commit for final`):** Created the `final/` directory with `app.py` and `screencast_url.txt` per Codelabs.
+> - **Commit 2:** Implemented `final/mcp_server.py` with our 9 custom threat intelligence and defensive remediation tools, resources, and prompts.
+> - **Commit 3:** Built the agentic orchestrator in `final/app.py`, async MCP client, CLI benchmark, and `test_final.py`.
+> - **Commit 4:** Generated prompt screenshots and compiled the Word and PDF submission reports.
+> - **Commits 5 & 6:** Added the interactive presentation teleprompter, upgraded MCP calls to live stdio JSON-RPC with live Shodan InternetDB & EPSS feeds, added `SKILL.md` manifests, and finalized all verification tests."
 
 ---
 
-### Step 7: Conclusion & Wrap-Up [14:30 – 15:00]
-**Show:** Return to webcam + Terminal.  
-**Spoken Dialogue:**
-> "In conclusion, GenSec-XDR demonstrates a complete agentic defensive architecture utilizing custom MCP clients, an MCP server, and defensive skills not found in prior lab exercises.
-> The PDF report, code repository, and screencast link are submitted to Canvas.
-> Thank you very much for your time and guidance throughout this course!"
+### Slide 8: Conclusion & Canvas Deliverables [14:00 – 15:00]
+**Visual Cue:** Return to webcam + Slide 8 before stopping the recording.  
+**Spoken Script:**
+> "In conclusion, GenSec-XDR demonstrates a complete, end-to-end generative AI security engineering system integrating custom MCP clients, a FastMCP server, modular security skills, live OSINT feeds, and automated active containment.
+> All source code is pushed to GitHub, the screencast link is recorded in `final/screencast_url.txt` and our report, and the verified PDF is uploaded to Canvas.
+> Thank you very much for watching and for a great semester in COT 5930!"
