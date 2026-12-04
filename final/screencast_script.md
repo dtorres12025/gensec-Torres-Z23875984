@@ -52,7 +52,7 @@ ls -la final/
 ---
 
 ## Part 3: How It Works — Custom MCP & Skills (2:00 – 3:30)
-**On screen:** Show `final/mcp_server.py` and `final/skills/` briefly in VS Code (or stay on Slide 3).
+**On screen:** Stay on **Slide 3** (you can click the file tabs `final/mcp_server.py`, `final/app.py`, and `SKILL.md` right inside the slide to show the code without opening VS Code!).
 
 **Read out loud:**
 > "Let me quickly explain the new features I built that weren't in the class labs.  
@@ -107,7 +107,7 @@ Click **Preset 4: DNS Allowlist Guard** → click **⚡ Autonomous Containment**
 ---
 
 ## Part 6: Code Quality & Tests (8:45 – 10:00)
-**On screen:** Show `final/.env.example` and a few docstrings in VS Code, then run the unit tests in Terminal:
+**On screen:** Show **Slide 6** (click between the `final/.env.example` and `final/app.py` tabs right on the slide), then switch to Terminal and run:
 ```bash
 .venv/bin/python final/test_final.py
 ```
