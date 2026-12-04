@@ -472,9 +472,10 @@ def build_word_document() -> Path:
     p_tele.paragraph_format.space_before = Pt(4)
     p_tele.paragraph_format.space_after = Pt(4)
     r_tele = p_tele.add_run(
-        "Additionally, an interactive 8-slide presentation deck with integrated teleprompter was implemented in "
-        "final/presentation.html and served directly at http://127.0.0.1:8000/presentation. This provides synchronized visual "
-        "slides alongside word-for-word spoken teleprompter cues and timing tags to ensure flawless screencast delivery."
+        "Additionally, an experimental web-native 8-slide presentation deck was implemented in "
+        "final/presentation.html and served directly at http://127.0.0.1:8000/presentation. It embeds live GitHub "
+        "checkout, tabbed source code previews, real-time MCP incident containment demos, live test execution, and "
+        "interactive commit diff inspection directly inside the slides alongside a 15-minute pacing timer."
     )
     r_tele.font.name = "Arial"
     r_tele.font.size = Pt(9.5)
@@ -482,7 +483,7 @@ def build_word_document() -> Path:
     add_screenshot_figure(
         doc,
         SCREENSHOTS_DIR / "task7_presentation_teleprompter.png",
-        "Figure 11: Interactive Screencast Slide Deck & Teleprompter interface (http://127.0.0.1:8000/presentation) displaying synchronized presentation slides and verbatim presenter script.",
+        "Figure 11: Experimental Live Web Presentation Deck (http://127.0.0.1:8000/presentation) with embedded live demos and controls.",
     )
 
     # 6. Rubric Compliance Matrix Table
@@ -694,11 +695,11 @@ def build_pdf_document() -> Path:
         ],
         [
             Paragraph("<b>GitHub Repository URL:</b>", body_style),
-            Paragraph(f"<font color='#1E508C'><u>{GITHUB_URL}</u></font>", body_style),
+            Paragraph(f"<a href='{GITHUB_URL}' color='#1E508C'><u>{GITHUB_URL}</u></a>", body_style),
         ],
         [
             Paragraph("<b>Screencast Recording URL:</b>", body_style),
-            Paragraph(f"<font color='#1E508C'><u>{SCREENCAST_URL}</u></font>", body_style),
+            Paragraph(f"<a href='{SCREENCAST_URL}' color='#1E508C'><u>{SCREENCAST_URL}</u></a>", body_style),
         ],
     ]
 
@@ -920,15 +921,16 @@ def build_pdf_document() -> Path:
     )
     story.append(
         Paragraph(
-            "Additionally, an interactive 8-slide presentation deck with integrated teleprompter was implemented in "
-            "final/presentation.html and served directly at http://127.0.0.1:8000/presentation. This provides synchronized visual "
-            "slides alongside word-for-word spoken teleprompter cues and a 15-minute pacing timer to ensure flawless screencast delivery.",
+            "Additionally, an experimental web-native 8-slide presentation deck was implemented in "
+            "final/presentation.html and served directly at http://127.0.0.1:8000/presentation. It embeds live GitHub "
+            "checkout, tabbed source code previews, real-time MCP incident containment demos, live test execution, and "
+            "interactive commit diff inspection directly inside the slides alongside a 15-minute pacing timer.",
             body_style,
         )
     )
     add_pdf_figure(
         SCREENSHOTS_DIR / "task7_presentation_teleprompter.png",
-        "Figure 11: Interactive Screencast Slide Deck & Teleprompter interface (http://127.0.0.1:8000/presentation) displaying synchronized presentation slides and verbatim presenter script.",
+        "Figure 11: Experimental Live Web Presentation Deck (http://127.0.0.1:8000/presentation) with embedded live demos and controls.",
     )
 
     # Section 6: Rubric Table
