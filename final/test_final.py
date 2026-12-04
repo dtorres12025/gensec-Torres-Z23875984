@@ -207,6 +207,16 @@ class TestGenSecXDR(unittest.TestCase):
         self.assertEqual(r_bench.status_code, 200)
         self.assertEqual(r_bench.json()["benchmark_status"], "SUCCESS_100_PERCENT")
 
+        r_cli = client.post("/api/demo/run-cli", json={"target": "mcp_test"})
+        self.assertEqual(r_cli.status_code, 200)
+        self.assertEqual(r_cli.json()["status"], "PASSED")
+
+        commits = r_commits.json()["commits"]
+        if commits:
+            r_commit_detail = client.get(f"/api/commit/{commits[0]['hash']}")
+            self.assertEqual(r_commit_detail.status_code, 200)
+            self.assertEqual(r_commit_detail.json()["status"], "OK")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

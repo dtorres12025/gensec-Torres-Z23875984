@@ -49,6 +49,7 @@ import os
 from pathlib import Path
 import re
 import secrets
+import shutil
 import subprocess
 import sys
 import time
@@ -1474,6 +1475,100 @@ async def api_run_benchmark():
             "duration_ms": res["duration_ms"],
         }
     return JSONResponse(content={"benchmark_status": "SUCCESS_100_PERCENT", "scenarios": results})
+
+
+@app.post("/api/demo/checkout")
+async def api_demo_checkout():
+    """Perform a live git clone checkout into /tmp/gensec-checkout-demo for Slide 2."""
+    target_dir = Path("/tmp/gensec-checkout-demo")
+    t0 = time.time()
+    try:
+        if target_dir.exists():
+            shutil.rmtree(target_dir)
+
+        clone_proc = subprocess.run(
+            ["git", "clone", "--depth", "1", f"{GITHUB_REPO_URL}.git", str(target_dir)],
+            capture_output=True,
+            text=True,
+            timeout=25,
+        )
+        ls_proc = subprocess.run(
+            ["ls", "-la", str(target_dir / "final")],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        output = (
+            f"$ git clone --depth 1 {GITHUB_REPO_URL}.git /tmp/gensec-checkout-demo\n"
+            f"{clone_proc.stdout}{clone_proc.stderr}\n"
+            f"$ ls -la /tmp/gensec-checkout-demo/final\n"
+            f"{ls_proc.stdout}{ls_proc.stderr}"
+        )
+        return JSONResponse(
+            content={
+                "status": "OK" if clone_proc.returncode == 0 else "ERROR",
+                "duration_ms": round((time.time() - t0) * 1000, 2),
+                "output": output.strip(),
+            }
+        )
+    except Exception as exc:
+        return JSONResponse(content={"status": "ERROR", "output": str(exc)}, status_code=500)
+
+
+@app.post("/api/demo/run-cli")
+async def api_demo_run_cli(request: Request):
+    """Execute an allowlisted verification script (app_test, mcp_test, unit_tests) for live slides."""
+    body = await request.json()
+    target = str(body.get("target", "")).strip()
+
+    allowed_commands = {
+        "app_test": [sys.executable, str(CURRENT_DIR / "app.py"), "--test"],
+        "mcp_test": [sys.executable, str(CURRENT_DIR / "mcp_server.py"), "--test"],
+        "unit_tests": [sys.executable, str(CURRENT_DIR / "test_final.py")],
+    }
+    if target not in allowed_commands:
+        return JSONResponse(content={"status": "ERROR", "output": f"Unsupported target: {target}"}, status_code=400)
+
+    t0 = time.time()
+    proc = subprocess.run(
+        allowed_commands[target],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    combined = (proc.stdout + ("\n" + proc.stderr if proc.stderr else "")).strip()
+    return JSONResponse(
+        content={
+            "status": "PASSED" if proc.returncode == 0 else "FAILED",
+            "returncode": proc.returncode,
+            "duration_ms": round((time.time() - t0) * 1000, 2),
+            "output": combined,
+        }
+    )
+
+
+@app.get("/api/commit/{commit_hash}")
+async def api_commit_detail(commit_hash: str):
+    """Return git show --stat summary for a validated commit hash on Slide 7."""
+    clean_hash = commit_hash.strip().lower()
+    if not re.fullmatch(r"[0-9a-f]{6,40}", clean_hash):
+        return JSONResponse(content={"status": "ERROR", "error": "Invalid commit hash"}, status_code=400)
+
+    proc = subprocess.run(
+        ["git", "show", "--stat", "--no-color", clean_hash],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+        timeout=5,
+    )
+    return JSONResponse(
+        content={
+            "status": "OK" if proc.returncode == 0 else "ERROR",
+            "hash": clean_hash,
+            "stat": proc.stdout.strip() or proc.stderr.strip(),
+        }
+    )
 
 
 # ------------------------------------------------------------------------------
