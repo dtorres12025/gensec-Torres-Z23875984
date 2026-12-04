@@ -384,6 +384,7 @@
         }
 
         let LIVE_COMMITS = [
+            { hash: "572fa0e", message: "feat(final): upgrade to real MCP JSON-RPC, live OSINT feeds, SKILL.md manifests, LangGraph ReAct, and pacing teleprompter", date: "2026-12-03" },
             { hash: "959095a", message: "feat(final): integrate 8-slide presentation deck with interactive teleprompter", date: "2026-11-30" },
             { hash: "4fce636", message: "docs(final): compile official Project Word and PDF submission reports", date: "2026-11-30" },
             { hash: "748a75f", message: "feat(final): implement agentic orchestrator, async MCP client, and test suite", date: "2026-11-30" },
@@ -421,20 +422,20 @@
                 `,
                 script: `
                     <div class="cue-box">
-                        [VISUAL CUE]: Keep WEBCAM ON initially and visible in the corner throughout. Click ▶ Start on the timer!
-                        <span class="timing-tag">0:00 – 1:15</span>
+                        DO THIS: Turn webcam ON in the corner + click ▶ Start on the timer.
+                        <span class="timing-tag">0:00 – 1:00</span>
                     </div>
                     <div class="spoken-text">
-                        "Hello Professor Cardei and teaching team. My name is <strong>Daniel Torres</strong>, FAU ID <strong>Z23875984</strong>."
+                        "Hi everyone, my name is <strong>Daniel Torres</strong>, and my FAU ID is <strong>Z23875984</strong>."
                     </div>
                     <div class="spoken-text">
-                        "This is my final term project demonstration for <strong>COT 5930: Security Engineering Systems with Generative AI</strong>."
+                        "This is my final project for <strong>COT 5930, Security Engineering Systems with Generative AI</strong>."
                     </div>
                     <div class="spoken-text">
-                        "Today I am presenting <strong>GenSec-XDR</strong>, an autonomous agentic threat intelligence and automated defense system engineered with custom <strong>Model Context Protocol (MCP)</strong> clients, a custom FastMCP server, modular <strong>SKILL.md</strong> workflows, and LangGraph ReAct reasoning."
+                        "For my project, I built <strong>GenSec-XDR</strong> — an AI-powered threat intelligence and incident response assistant."
                     </div>
                     <div class="spoken-text">
-                        "The application performs multi-source threat intelligence enrichment, adversary attribution, automated host firewall containment, zero-downtime cloud credential revocation, authentication log forensics, and formal NIST SP 800-61 Rev. 2 reporting—capabilities not found in any earlier lab exercises."
+                        "Basically, when a security alert comes in, my app uses a custom MCP server, a custom MCP client, and security skills to check if an IP, file hash, or CVE is actually dangerous, block bad IPs, rotate leaked cloud keys, check login logs, and write up a formal NIST incident report."
                     </div>
                 `
             },
@@ -449,31 +450,32 @@
                             https://github.com/dtorres12025/gensec-Torres-Z23875984
                         </p>
                     </div>
-                    <div class="code-block">git clone https://github.com/dtorres12025/gensec-Torres-Z23875984.git
+                    <div class="code-block">cd /tmp
+git clone https://github.com/dtorres12025/gensec-Torres-Z23875984.git
 cd gensec-Torres-Z23875984
 ls -la final/
-├── app.py                # Async MCP Client, LangGraph ReAct &amp; FastAPI UI
-├── mcp_server.py         # Custom FastMCP Server (9 Tools, 2 Resources, 2 Prompts)
-├── skills/               # Modular SKILL.md definitions (triage, containment, forensics)
-├── test_final.py         # Automated Unit &amp; Integration Verification Suite
-├── presentation.html     # This Interactive Slide Deck &amp; Teleprompter
-├── screencast_url.txt    # Unlisted YouTube Recording Link
-└── project-Z23875984.pdf # Official Canvas Submission PDF</div>
+├── app.py                # MCP Client, LangGraph ReAct &amp; Web UI
+├── mcp_server.py         # Custom FastMCP Server (9 Tools)
+├── skills/               # 3 SKILL.md workflows (triage, containment, forensics)
+├── test_final.py         # 13 Automated Unit &amp; Integration Tests
+├── presentation.html     # This Slide Deck &amp; Teleprompter
+└── screencast_url.txt    # Unlisted YouTube Recording Link</div>
                 `,
                 script: `
                     <div class="cue-box">
-                        [VISUAL CUE]: Switch to macOS Terminal. Run the git clone &amp; ls -la final/ commands shown on the slide.
-                        <span class="timing-tag">1:15 – 2:30</span>
+                        DO THIS: Open a Terminal window, run: cd /tmp && git clone https://github.com/dtorres12025/gensec-Torres-Z23875984.git && cd gensec-Torres-Z23875984 && ls -la final/
+                        <span class="timing-tag">1:00 – 2:00</span>
                     </div>
                     <div class="spoken-text">
-                        "First, following the sequential rubric order, I am demonstrating a clean source code checkout from my course repository on GitHub: <strong>dtorres12025/gensec-Torres-Z23875984</strong>."
+                        "First, let me pull a fresh copy of the project straight from my GitHub repository."
                     </div>
                     <div class="spoken-text">
-                        "Inside the <strong>final/</strong> directory created in our initial commit, we have:
-                        <br>• <strong>mcp_server.py</strong>: Our custom FastMCP server exposing 9 security tools, 2 resources, and 2 prompt templates.
-                        <br>• <strong>app.py</strong>: Our asynchronous stdio JSON-RPC MCP client, LangGraph ReAct coordinator, and FastAPI web dashboard.
-                        <br>• <strong>skills/</strong>: Three modular <strong>SKILL.md</strong> workflows loaded dynamically at runtime.
-                        <br>• <strong>test_final.py</strong>: Our comprehensive integration test suite verifying real MCP protocol round-trips."
+                        "Inside the <strong>final</strong> folder, here are the main files:
+                        <br>• <strong>mcp_server.py</strong> — my custom MCP server with 9 threat intel and defense tools.
+                        <br>• <strong>app.py</strong> — my MCP client, agent pipeline, and the web dashboard.
+                        <br>• <strong>skills/</strong> — three <strong>SKILL.md</strong> files that guide how the agent handles triage, containment, and forensics.
+                        <br>• <strong>test_final.py</strong> — my automated test suite.
+                        <br>• And <strong>screencast_url.txt</strong> — where my video link goes."
                     </div>
                 `
             },
@@ -514,17 +516,20 @@ ls -la final/
                 `,
                 script: `
                     <div class="cue-box">
-                        [VISUAL CUE]: Briefly show final/mcp_server.py and final/skills/ in VSCode.
-                        <span class="timing-tag">2:30 – 4:30</span>
+                        DO THIS: Show final/mcp_server.py and final/skills/ briefly in VS Code (or stay right on this slide).
+                        <span class="timing-tag">2:00 – 3:30</span>
                     </div>
                     <div class="spoken-text">
-                        "Let's look at the custom MCP architecture not found in any lab exercises:"
+                        "Let me quickly explain the new features I built that weren't in the class labs."
                     </div>
                     <div class="spoken-text">
-                        "<strong>final/mcp_server.py</strong> exposes 9 tools. Notably, <strong>query_shodan_host_exposure</strong> queries the live Shodan InternetDB API with zero API key required, and <strong>cve_epss_exploit_lookup</strong> queries the live FIRST.org EPSS API in real time, with deterministic fallbacks for offline or RFC 5737 test networks."
+                        "On the server side in <strong>mcp_server.py</strong>, I created 9 tools. Five of them do threat intelligence lookups — AbuseIPDB, VirusTotal, AlienVault OTX, Shodan, and CVE exploit scoring. Two of these — Shodan InternetDB and FIRST.org EPSS — actually pull live data from the internet without needing an API key, and fall back to local test data when offline."
                     </div>
                     <div class="spoken-text">
-                        "On the client side in <strong>final/app.py</strong>, <strong>MCPClientManager</strong> manages an asynchronous <strong>AsyncExitStack</strong> over stdio JSON-RPC, executing genuine MCP <strong>session.call_tool</strong> calls across our three modular <strong>SKILL.md</strong> workflows—and integrating with LangGraph's <strong>create_react_agent</strong> and Google Gemini when an LLM API key is configured."
+                        "The other four tools handle defense: generating firewall block rules, rotating leaked AWS or GitHub keys, scanning auth logs for brute-force attacks, and creating a NIST incident report."
+                    </div>
+                    <div class="spoken-text">
+                        "On the client side in <strong>app.py</strong>, my MCP client opens a real stdio connection to the server, loads the three <strong>SKILL.md</strong> workflows, and can also connect to Google Gemini or OpenAI through LangGraph if an API key is set in <strong>.env</strong>."
                     </div>
                 `
             },
@@ -534,7 +539,7 @@ ls -la final/
                 rubric: "Rubric 3: Demonstration of Capabilities",
                 body: `
                     <div class="action-alert">
-                        LIVE DEMO STEPS: (1) Terminal: <code>python final/app.py --test</code> &nbsp;|&nbsp; (2) Dashboard: Preset 1, Preset 2 &amp; Automated Benchmark
+                        LIVE DEMO STEPS: (1) Terminal: <code>.venv/bin/python final/app.py --test</code> &nbsp;|&nbsp; (2) Dashboard: Preset 1, Preset 2 &amp; Run Benchmark
                     </div>
                     <div class="grid-2">
                         <div class="feature-card">
@@ -556,20 +561,20 @@ ls -la final/
                 `,
                 script: `
                     <div class="cue-box">
-                        [VISUAL CUE]: Run 'python final/app.py --test' in Terminal, then click "Live Dashboard" tab and test Preset 1, Preset 2, and "Run Automated Benchmark".
-                        <span class="timing-tag">4:30 – 8:30</span>
+                        DO THIS: Run '.venv/bin/python final/app.py --test' in Terminal. Then switch to Live Dashboard tab and click: (1) Preset 1 -> Autonomous Containment, (2) Preset 2 -> Autonomous Containment, (3) Run Automated Benchmark.
+                        <span class="timing-tag">3:30 – 7:00</span>
                     </div>
                     <div class="spoken-text">
-                        "Now let's demonstrate the application's live capabilities."
+                        "Now let's see it in action. First I'll run the CLI benchmark with <strong>--test</strong>. You can see the MCP client connect over stdio, discover all 9 tools, and run through 4 real-world test scenarios — including pulling a live EPSS exploit score for the XZ Utils backdoor <strong>CVE-2024-3094</strong>. All 4 pass."
                     </div>
                     <div class="spoken-text">
-                        "First, in the terminal, running <strong>python final/app.py --test</strong> connects over <strong>mcp-stdio-jsonrpc</strong>, loads our three <strong>SKILL.md</strong> workflows, discovers all 9 MCP tools, and executes four end-to-end incident scenarios—including live EPSS scoring for CVE-2024-3094—with a 100% pass rate."
+                        "Now let's look at the web dashboard. First, I'll load <strong>Preset 1</strong>, which is a simulated APT29 attack with a suspicious IP, a Cobalt Strike hash, and Log4Shell. When I click <strong>Autonomous Containment</strong>, it runs 8 real MCP tool calls, gives it a <strong>95 out of 100 CRITICAL</strong> score, identifies APT29, generates an <strong>iptables</strong> block command, spots the SSH brute-force attempts in the logs, and creates a NIST report."
                     </div>
                     <div class="spoken-text">
-                        "Switching to the live web dashboard at <strong>http://127.0.0.1:8000</strong>:
-                        <br>• On <strong>Preset 1 (APT29 C2 Beacon)</strong>, clicking Autonomous Containment triggers 8 MCP RPC calls, scores 95/100 CRITICAL, attributes APT29 and FIN7, synthesizes an iptables drop rule, parses the auth logs, and generates a NIST SP 800-61 Rev. 2 report.
-                        <br>• On <strong>Preset 2 (Leaked AWS Key)</strong>, the agent detects the Tor exit node, scores 100/100, and revokes and rotates the compromised AWS credential.
-                        <br>• Finally, clicking <strong>Run Automated Benchmark</strong> executes all 4 presets concurrently right in the UI."
+                        "Next, I'll click <strong>Preset 2</strong>, where an AWS key is leaked from a Tor exit node. When I run it, the score hits <strong>100 out of 100</strong>, it blocks the Tor IP, and it automatically revokes and rotates that AWS key with a new audit ID."
+                    </div>
+                    <div class="spoken-text">
+                        "And if I click <strong>Run Automated Benchmark</strong> right here, it tests all 4 presets in one click and shows the pass summary."
                     </div>
                 `
             },
@@ -607,23 +612,20 @@ ls -la final/
                 `,
                 script: `
                     <div class="cue-box">
-                        [VISUAL CUE]: In the Web Dashboard, click "Preset 4: DNS Allowlist Guard" and click "Autonomous Containment".
-                        <span class="timing-tag">8:30 – 10:30</span>
+                        DO THIS: In the Live Dashboard tab, click "Preset 4: DNS Allowlist Guard" and then click "Autonomous Containment".
+                        <span class="timing-tag">7:00 – 8:45</span>
                     </div>
                     <div class="spoken-text">
-                        "Next, let's demonstrate the system's limitations as required by the rubric."
+                        "Now let's talk honestly about the system's limitations."
                     </div>
                     <div class="spoken-text">
-                        "<strong>Limitation 1: Self-Denial-of-Service from Automated Network Blocking.</strong>
-                        If an autonomous defense tool blindly blocks IPs, it can sever DNS or CDN connectivity. In <strong>Preset 4</strong>, querying 8.8.8.8 triggers our safety guardrail, keeping traffic permitted without disruption."
+                        "<strong>First, blocking the wrong IP can break your own network.</strong> If an automated tool blindly blocks every IP it sees, it could block Google DNS or a company gateway and take your own servers offline. In <strong>Preset 4</strong>, when I test Google DNS <strong>8.8.8.8</strong>, you can see our safety guardrail kicks in and refuses to block it — keeping the score at 0."
                     </div>
                     <div class="spoken-text">
-                        "<strong>Limitation 2: External API Rate Limits and Zero-Day Signature Latency.</strong>
-                        Free threat APIs impose rate limits, and novel vulnerabilities lack community IOCs during initial disclosure—requiring fallback telemetry and log forensics."
+                        "<strong>Second, external API limits and zero-day delays.</strong> Free threat feeds have strict rate limits, and brand-new zero-day attacks won't have signatures yet right when they come out."
                     </div>
                     <div class="spoken-text">
-                        "<strong>Limitation 3: Kernel Privilege Elevation and Prompt Injection Risk.</strong>
-                        Executing live OS firewall changes requires sudo privileges, which would be dangerous if an alert contained prompt injection—so we sanitize untrusted directives and emit auditable containment commands."
+                        "<strong>Third, root permissions and prompt injection.</strong> Actually applying firewall rules to a Linux or Mac kernel requires <strong>sudo</strong> access. Giving an AI agent root access is risky if an attacker hides a prompt injection inside an alert — which is why my app strips out override prompts first and outputs the firewall command safely for review instead of running <strong>sudo</strong> blindly."
                     </div>
                 `
             },
@@ -643,7 +645,7 @@ ls -la final/
                         </div>
                         <div class="feature-card">
                             <h4>✅ Comprehensive Test Coverage</h4>
-                            <p><code>final/mcp_server.py --test</code> (10/10 server checks) and <code>final/test_final.py</code> (unit, real MCP JSON-RPC, FastAPI endpoints, guardrails) pass 100%.</p>
+                            <p><code>final/mcp_server.py --test</code> (10/10 server checks) and <code>final/test_final.py</code> (13 unit &amp; integration tests) pass 100%.</p>
                         </div>
                         <div class="feature-card">
                             <h4>🛡️ XSS &amp; Injection Hardening</h4>
@@ -653,17 +655,14 @@ ls -la final/
                 `,
                 script: `
                     <div class="cue-box">
-                        [VISUAL CUE]: Show final/.env.example and docstrings/type hints in final/app.py and final/mcp_server.py in VSCode, then run 'python final/test_final.py'.
-                        <span class="timing-tag">10:30 – 12:00</span>
+                        DO THIS: Show final/.env.example and docstrings in VS Code, then run '.venv/bin/python final/test_final.py' in Terminal.
+                        <span class="timing-tag">8:45 – 10:00</span>
                     </div>
                     <div class="spoken-text">
-                        "Reviewing code quality: our codebase contains zero unused imports or dead variables, uses full PEP 257 docstrings and Python type annotations, and enforces strict validation on IPs, file hashes, and CVE identifiers."
+                        "For code quality: there are zero hard-coded API keys anywhere in the code. Everything loads from <strong>.env</strong>, and I included an <strong>.env.example</strong> template while keeping <strong>.env</strong> ignored in <strong>.gitignore</strong>. Every function has docstrings, type hints, and strict input checks."
                     </div>
                     <div class="spoken-text">
-                        "Importantly, there are <strong>zero hard-coded API keys</strong> anywhere in source control. All optional LLM and threat API keys are loaded dynamically from environment variables, with <strong>final/.env.example</strong> documented and <strong>.env</strong> excluded in <strong>.gitignore</strong>."
-                    </div>
-                    <div class="spoken-text">
-                        "Running <strong>python final/test_final.py</strong> verifies every MCP tool, live stdio JSON-RPC session, skill manifest, prompt-injection sanitizer, and FastAPI endpoint with a 100% pass rate."
+                        "Let me run <strong>test_final.py</strong> — here you can see all 13 unit and integration tests passing, including real MCP stdio calls, resource reads, and the web dashboard endpoints."
                     </div>
                 `
             },
@@ -684,18 +683,18 @@ ls -la final/
                 `,
                 script: `
                     <div class="cue-box">
-                        [VISUAL CUE]: Open GitHub commits page in Chrome and step through each commit's diff from oldest to newest.
-                        <span class="timing-tag">12:00 – 14:00</span>
+                        DO THIS: Open your GitHub commits tab (https://github.com/dtorres12025/gensec-Torres-Z23875984/commits/main) and click through each commit from oldest to newest.
+                        <span class="timing-tag">10:00 – 11:45</span>
                     </div>
                     <div class="spoken-text">
-                        "Finally, let's walk through our source code via our incremental git commit history on GitHub:"
+                        "Finally, let's walk through how I built this step-by-step using my git commits on GitHub:"
                     </div>
                     <div class="spoken-text">
-                        "• <strong>Commit 1 (initial commit for final):</strong> Created the <strong>final/</strong> directory with <strong>app.py</strong> and <strong>screencast_url.txt</strong> per Codelabs.<br>
-                        • <strong>Commit 2:</strong> Implemented <strong>final/mcp_server.py</strong> with our 9 custom threat intelligence and defensive remediation tools, resources, and prompts.<br>
-                        • <strong>Commit 3:</strong> Built the agentic orchestrator in <strong>final/app.py</strong>, async MCP client, CLI benchmark, and <strong>test_final.py</strong>.<br>
-                        • <strong>Commit 4:</strong> Generated prompt screenshots and compiled the Word and PDF submission reports.<br>
-                        • <strong>Commits 5 &amp; 6:</strong> Added this interactive presentation teleprompter, upgraded MCP calls to live stdio JSON-RPC with live Shodan InternetDB &amp; EPSS feeds, added <strong>SKILL.md</strong> manifests, and finalized all verification tests."
+                        "• <strong>First commit (initial commit for final):</strong> Set up the <strong>final</strong> folder with <strong>app.py</strong> and <strong>screencast_url.txt</strong>.<br>
+                        • <strong>Second commit:</strong> Built <strong>mcp_server.py</strong> with the 9 threat intel and defense tools.<br>
+                        • <strong>Third commit:</strong> Built <strong>app.py</strong> with the MCP client, dashboard, and test suite.<br>
+                        • <strong>Fourth &amp; Fifth commits:</strong> Added the interactive presentation teleprompter and generated the Word and PDF reports.<br>
+                        • <strong>Latest commit:</strong> Upgraded everything to live stdio JSON-RPC, added live Shodan InternetDB and EPSS feeds, added the <strong>SKILL.md</strong> files, and expanded the test suite to 13 passing tests."
                     </div>
                 `
             },
@@ -719,17 +718,14 @@ ls -la final/
                 `,
                 script: `
                     <div class="cue-box">
-                        [VISUAL CUE]: Return to webcam view on Slide 8, then click Stop Recording after closing remarks.
-                        <span class="timing-tag">14:00 – 15:00</span>
+                        DO THIS: Return to Slide 8 with your webcam visible, read these last two lines, then stop recording.
+                        <span class="timing-tag">11:45 – 12:15</span>
                     </div>
                     <div class="spoken-text">
-                        "In conclusion, GenSec-XDR demonstrates a complete, end-to-end generative AI security engineering system integrating custom MCP clients, a FastMCP server, modular security skills, live OSINT feeds, and automated active containment."
+                        "To wrap up, GenSec-XDR shows how a custom MCP server, MCP client, and security skills can work together to triage threats and automate defense safely."
                     </div>
                     <div class="spoken-text">
-                        "All source code is pushed to GitHub, the screencast link is recorded in <strong>final/screencast_url.txt</strong> and our report, and the verified PDF is uploaded to Canvas."
-                    </div>
-                    <div class="spoken-text">
-                        "Thank you very much for watching and for a great semester in COT 5930!"
+                        "All code is pushed to GitHub, and the PDF report and video link are ready on Canvas. Thanks for watching!"
                     </div>
                 `
             }
