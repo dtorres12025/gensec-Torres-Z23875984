@@ -11,9 +11,10 @@
    cd "/Users/danieltorres/Documents/FAU Fall 2026/COT5930/gensec-Torres-Z23875984" && .venv/bin/python final/app.py --serve
    ```
 2. **Open 3 browser tabs:**
-   - **Tab 1:** `http://127.0.0.1:8000/presentation` (Slides + Teleprompter — press **`→`** to go to the next slide)
+   - **Tab 1:** `http://127.0.0.1:8000/presentation` (Presentation Slides — press **`→`** to go to the next slide)
    - **Tab 2:** `http://127.0.0.1:8000` (The live GenSec-XDR dashboard)
    - **Tab 3:** `https://github.com/dtorres12025/gensec-Torres-Z23875984/commits/main` (Your GitHub commits)
+   - Keep this `screencast_script.md` file open on your **second screen** to read from.
 3. **Turn on your webcam** (the rubric requires seeing your face on camera at the start).
 
 ---

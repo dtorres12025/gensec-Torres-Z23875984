@@ -193,7 +193,7 @@ class TestGenSecXDR(unittest.TestCase):
 
         r_pres = client.get("/presentation")
         self.assertEqual(r_pres.status_code, 200)
-        self.assertIn("Screencast Presenter &amp; Teleprompter", r_pres.text)
+        self.assertIn("Screencast Presentation", r_pres.text)
 
         r_skills = client.get("/api/skills")
         self.assertEqual(r_skills.status_code, 200)

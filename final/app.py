@@ -1132,7 +1132,7 @@ DASHBOARD_HTML = """
             <div class="meta-badges">
                 <a href="/presentation" style="text-decoration: none;">
                     <button style="background: rgba(6, 182, 212, 0.15); border: 1px solid var(--accent-cyan); color: var(--accent-cyan); padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; font-family: 'JetBrains Mono', monospace; cursor: pointer;">
-                        📊 Screencast Presentation & Teleprompter
+                        📊 Screencast Presentation
                     </button>
                 </a>
                 <div class="meta-card"><strong>Student:</strong> Daniel Torres</div>
