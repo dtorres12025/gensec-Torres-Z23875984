@@ -486,60 +486,6 @@ def build_word_document() -> Path:
         "Figure 11: Experimental Live Web Presentation Deck (http://127.0.0.1:8000/presentation) with embedded live demos and controls.",
     )
 
-    # 6. Rubric Compliance Matrix Table
-    h6 = doc.add_paragraph()
-    h6.paragraph_format.space_before = Pt(8)
-    h6.paragraph_format.space_after = Pt(4)
-    r_h6 = h6.add_run("6. Course Rubric Compliance Matrix")
-    r_h6.bold = True
-    r_h6.font.name = "Arial"
-    r_h6.font.size = Pt(12)
-    r_h6.font.color.rgb = COLOR_NAVY
-
-    rubric_table = doc.add_table(rows=8, cols=3)
-    rubric_table.alignment = WD_TABLE_ALIGNMENT.CENTER
-    rubric_table.autofit = False
-
-    rubric_headers = ["Rubric Evaluation Criteria", "Project Compliance & Implementation Evidence", "Status"]
-    hdr_row = rubric_table.rows[0]
-    for i, h_text in enumerate(rubric_headers):
-        c = hdr_row.cells[i]
-        c.width = Inches(2.2 if i < 2 else 0.8)
-        set_cell_shading(c, "003366")
-        set_cell_margins(c, top=80, bottom=80, left=100, right=100)
-        p = c.paragraphs[0]
-        r = p.add_run(h_text)
-        r.bold = True
-        r.font.name = "Arial"
-        r.font.size = Pt(9)
-        r.font.color.rgb = RGBColor(255, 255, 255)
-
-    rubric_data = [
-        ("Video of yourself within screencast", "Webcam on initially and throughout presentation per screencast_script.md", "100% PASSED"),
-        ("Code checkout shown", "git clone https://github.com/dtorres12025/gensec-Torres-Z23875984 shown in screencast", "100% PASSED"),
-        ("Demonstration of capabilities", "Multi-feed threat intel, firewall synthesis, key rotation, log forensics, NIST reports", "100% PASSED"),
-        ("Demonstration of limitations", "Network disruption risks, rate limits, zero-day signature lag, OS elevation requirements", "100% PASSED"),
-        ("Functionality added (MCP client/server)", "Custom FastMCP server (9 tools) + async stdio MCP client not found in lab exercises", "100% PASSED"),
-        ("Code quality & zero hard-coded keys", "Fully typed, PEP 257 docstrings, 100% test coverage, all keys loaded dynamically via .env", "100% PASSED"),
-        ("Source code walkthrough via git commits", "Incremental commits on GitHub (initial, FastMCP server, agent orchestrator, test suite)", "100% PASSED"),
-    ]
-
-    for row_idx, (crit, evid, stat) in enumerate(rubric_data, start=1):
-        row = rubric_table.rows[row_idx]
-        for col_idx, text_val in enumerate([crit, evid, stat]):
-            c = row.cells[col_idx]
-            c.width = Inches(2.2 if col_idx == 0 else (3.3 if col_idx == 1 else 1.0))
-            if row_idx % 2 == 1:
-                set_cell_shading(c, "F7FAFC")
-            set_cell_margins(c, top=60, bottom=60, left=80, right=80)
-            p = c.paragraphs[0]
-            r = p.add_run(text_val)
-            r.font.name = "Arial"
-            r.font.size = Pt(8.5)
-            if col_idx == 2:
-                r.bold = True
-                r.font.color.rgb = RGBColor(16, 140, 80)
-
     doc.save(str(OUTPUT_DOCX))
     print(f"[✓] Successfully saved Word document: {OUTPUT_DOCX}")
     return OUTPUT_DOCX
@@ -932,67 +878,6 @@ def build_pdf_document() -> Path:
         SCREENSHOTS_DIR / "task7_presentation_teleprompter.png",
         "Figure 11: Experimental Live Web Presentation Deck (http://127.0.0.1:8000/presentation) with embedded live demos and controls.",
     )
-
-    # Section 6: Rubric Table
-    story.append(Paragraph("6. Course Rubric Compliance Matrix", h1_style))
-    r_matrix_data = [
-        [
-            Paragraph("<b>Rubric Criteria</b>", callout_title),
-            Paragraph("<b>Project Implementation & Evidence</b>", callout_title),
-            Paragraph("<b>Status</b>", callout_title),
-        ],
-        [
-            Paragraph("Video of yourself within screencast", body_style),
-            Paragraph("Webcam on initially and throughout presentation per screencast_script.md", body_style),
-            Paragraph("<font color='#108C50'><b>100% PASSED</b></font>", body_style),
-        ],
-        [
-            Paragraph("Code checkout shown", body_style),
-            Paragraph("git clone https://github.com/dtorres12025/gensec-Torres-Z23875984 shown in screencast", body_style),
-            Paragraph("<font color='#108C50'><b>100% PASSED</b></font>", body_style),
-        ],
-        [
-            Paragraph("Demonstration of capabilities", body_style),
-            Paragraph("Multi-feed threat intel, firewall synthesis, key rotation, log forensics, NIST reports", body_style),
-            Paragraph("<font color='#108C50'><b>100% PASSED</b></font>", body_style),
-        ],
-        [
-            Paragraph("Demonstration of limitations", body_style),
-            Paragraph("Network disruption risks, rate limits, zero-day signature lag, OS elevation requirements", body_style),
-            Paragraph("<font color='#108C50'><b>100% PASSED</b></font>", body_style),
-        ],
-        [
-            Paragraph("Functionality added (MCP client/server)", body_style),
-            Paragraph("Custom FastMCP server (9 tools) + async stdio MCP client not found in lab exercises", body_style),
-            Paragraph("<font color='#108C50'><b>100% PASSED</b></font>", body_style),
-        ],
-        [
-            Paragraph("Code quality & zero hard-coded keys", body_style),
-            Paragraph("Fully typed, PEP 257 docstrings, 100% test coverage, all keys loaded dynamically via .env", body_style),
-            Paragraph("<font color='#108C50'><b>100% PASSED</b></font>", body_style),
-        ],
-        [
-            Paragraph("Source code walkthrough via git commits", body_style),
-            Paragraph("Incremental commits on GitHub (initial, FastMCP server, agent orchestrator, test suite)", body_style),
-            Paragraph("<font color='#108C50'><b>100% PASSED</b></font>", body_style),
-        ],
-    ]
-    t_rmatrix = Table(r_matrix_data, colWidths=[150, 274, 80])
-    t_rmatrix.setStyle(
-        TableStyle(
-            [
-                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#003366")),
-                ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-                ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#D0D5DD")),
-                ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#E5E9F0")),
-                ("TOPPADDING", (0, 0), (-1, -1), 3),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
-                ("LEFTPADDING", (0, 0), (-1, -1), 5),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 5),
-            ]
-        )
-    )
-    story.append(t_rmatrix)
 
     doc.build(story, canvasmaker=NumberedCanvas)
     print(f"[✓] Successfully built PDF document: {OUTPUT_PDF}")
